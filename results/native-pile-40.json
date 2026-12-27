@@ -1,0 +1,468 @@
+{
+  "bracket": {
+    "first_count_with_observed_gate_failures": 40,
+    "last_count_with_all_repeats_passing": 32,
+    "next_matched_count": 36
+  },
+  "environment": {
+    "awake_coin_count": 40,
+    "awake_player_count": 1,
+    "debug_build": true,
+    "engine_binary": "4.8.stable.official.6b1d9928d",
+    "hardware": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+    "headless": true,
+    "os": "Fedora Linux 45 (Workstation Edition)"
+  },
+  "evidence_classes": {
+    "A": "synchronized positions and velocities, authored force vectors, engine frame counters, fixed step durations and callback wall timestamps",
+    "B": "solver contact flags and collider names at the native floor minimum are diagnostic estimates, kept separate and not treated as an independent cause or used to close a balance",
+    "C": "nominal overlaps and slab events, peak measured speed and authored-force magnitudes, nearest-rank p99 and median",
+    "D": "declared upright geometry, four-second interval and native 0.75-second burn; no momentum or energy closure inferred",
+    "uncertainty": "unknown physical accuracy and sub-tick motion"
+  },
+  "game_commit": "ca78e9ca5bda004ecfa29e141d91a873a46d2a71",
+  "game_file_sha256": {
+    "allomancy/push.gd": "9332dc8f328ba815bbba691240ec8793f290b7e1f4810af1777a7db0c49e64db",
+    "levels/fixed_anchor.gd": "42fcd3ee1120ae97073f5558f1b74c752d43c3f575319b61fd704a85a7c8e6d6",
+    "levels/fixed_anchor.tscn": "0c796443a17b5dda5ccc413e8bbf62772e7105d9a295b2ca486af3af2f6fff88",
+    "levels/group_trial.gd": "51da6a9b438b057a341fdb9aa57a53844db8b2960f2bad134a491e1417744299",
+    "project.godot": "bee18ce92868dd7d07f5b7dd6b54ed57e6d10ba05e5a6c28c164828db72f7541"
+  },
+  "protocol": {
+    "clock": "fixed-rate native physics callback sequence; wall samples include the observer and are not Hal capacity",
+    "command_line": "--headless --fixed-fps 120 -- --benchmark --setup=stress-contained --contained-coins=16 --hz=120 --speed-limit=8",
+    "native_report_gate_preserved": true,
+    "repetitions_per_arm": 3,
+    "setup": "the same pinned native room and unchanged 16-coin CLI launcher stage a 40-coin upright mound (21 + 15 + 4) through the native allocator; the Push flag is the only changed variable between the two arms",
+    "strict_research_floor_gate_m": 0.005,
+    "strict_research_pair_gate_m": 0.005
+  },
+  "research_tool_sha256": {
+    "tools/native_pile_probe.gd": "aa34c8cff22f49edf3b99aff640e91831b36df75a926c867205f559702f86ce5",
+    "tools/run_capacity.py": "3435f7cf29047f942d752998aa95eb2579717e31df9d1b6a281b81428051112e",
+    "tools/run_native_pile.py": "d5270d6eb310eff3208e010daae1c8ba199aec09eb233805ba305c94a5580a40"
+  },
+  "runs": [
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 840.5,
+        "instrumented_wall_p99_us": 1885,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999979138374328,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 1.0278075933470299e-06,
+        "peak_pair_overlap_m": 1.3180077075986008e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2.755218986299257e-07
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin15",
+        "signed_gap_m": -1.02818012237549e-06,
+        "time_s": 0.0333333333333333
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.234839051961899,
+      "push_mode": "off",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupCoin30",
+          "GroupFloor",
+          "GroupFloor",
+          "GroupFloor"
+        ],
+        "floor_contact": true,
+        "player_contact": false
+      },
+      "trial": "off-1",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 815.0,
+        "instrumented_wall_p99_us": 2009,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999979138374328,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 1.0278075933470299e-06,
+        "peak_pair_overlap_m": 1.3180077075986008e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2.755218986299257e-07
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin15",
+        "signed_gap_m": -1.02818012237549e-06,
+        "time_s": 0.0333333333333333
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.234839051961899,
+      "push_mode": "off",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupFloor",
+          "GroupCoin30",
+          "GroupCoin30",
+          "GroupCoin30"
+        ],
+        "floor_contact": true,
+        "player_contact": false
+      },
+      "trial": "off-2",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 896.0,
+        "instrumented_wall_p99_us": 2322,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999979138374328,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 1.0278075933470299e-06,
+        "peak_pair_overlap_m": 1.3180077075986008e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2.755218986299257e-07
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin15",
+        "signed_gap_m": -1.02818012237549e-06,
+        "time_s": 0.0333333333333333
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.234839051961899,
+      "push_mode": "off",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupCoin30",
+          "GroupFloor",
+          "GroupFloor",
+          "GroupFloor"
+        ],
+        "floor_contact": true,
+        "player_contact": false
+      },
+      "trial": "off-3",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 41.41358366358293
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 696.5,
+        "instrumented_wall_p99_us": 2461,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": false,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999988824129104,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 0.0010554283857345595,
+        "peak_pair_overlap_m": 0.010802225396037105,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 1.7526009088448005e-08
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin18",
+        "signed_gap_m": -0.00105542875826359,
+        "time_s": 0.35
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.29372692108154,
+      "push_mode": "on",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupCoin36",
+          "GroupFloor",
+          "GroupFloor",
+          "GroupFloor"
+        ],
+        "floor_contact": true,
+        "player_contact": false
+      },
+      "trial": "on-1",
+      "verdict": "FAIL"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 41.387689983834825
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 717.0,
+        "instrumented_wall_p99_us": 1972,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": false,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999988079071044,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 0.0017024442553520217,
+        "peak_pair_overlap_m": 0.010813369601964953,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 4.669974407178991e-10
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin18",
+        "signed_gap_m": -0.00170244462788105,
+        "time_s": 0.333333333333333
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.35842418670654,
+      "push_mode": "on",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupCoin36",
+          "GroupCoin28",
+          "GroupCoin28",
+          "GroupCoin28"
+        ],
+        "floor_contact": false,
+        "player_contact": false
+      },
+      "trial": "on-2",
+      "verdict": "FAIL"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 41.41788826937258
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 722.5,
+        "instrumented_wall_p99_us": 2760,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": false,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999985843896865,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 2.5419574656329718e-08,
+        "mound_initial_layer_counts": [
+          21,
+          15,
+          4
+        ],
+        "peak_floor_overlap_m": 0.0006384789943695082,
+        "peak_pair_overlap_m": 0.010078028962016108,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 3.8629233827092704e-10
+      },
+      "native_floor_minimum": {
+        "coin": "GroupCoin18",
+        "signed_gap_m": -0.000638479366898537,
+        "time_s": 0.258333333333333
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.39265251159668,
+      "push_mode": "on",
+      "solver_reports_at_native_minimum": {
+        "collider_names": [
+          "GroupFloor",
+          "GroupFloor",
+          "GroupFloor",
+          "GroupFloor"
+        ],
+        "floor_contact": true,
+        "player_contact": false
+      },
+      "trial": "on-3",
+      "verdict": "FAIL"
+    }
+  ],
+  "schema_version": 1,
+  "settings": {
+    "bootstrap_coins": 16,
+    "burn_s": 0.75,
+    "ccd_max_penetration_fraction": 0.25,
+    "coin_ccd": true,
+    "coin_height_m": 0.0500000007450581,
+    "coin_mass_kg": 0.00499999988824129,
+    "coin_radius_m": 0.159999996423721,
+    "coin_sleep_enabled": false,
+    "coins": 40,
+    "debug_build": true,
+    "duration_s": 4.0,
+    "engine": "4.8-stable (official)",
+    "floor_bottom_y_m": -0.300000011920929,
+    "floor_depth_m": 40.0,
+    "floor_top_y_m": 0.0,
+    "floor_width_m": 40.0,
+    "gravity_m_s2": 9.81,
+    "hz": 120,
+    "max_linear_velocity_m_s": 500.0,
+    "penetration_slop_m": 0.0199999995529652,
+    "phase": "world state before the outgoing command; per-coin authored forces belong to the preceding interval",
+    "physics_engine": "Jolt Physics",
+    "player_initial_center_m": [
+      0.0,
+      1.0,
+      -0.800000011920929
+    ],
+    "player_mass_kg": 70.0,
+    "position_steps": 2,
+    "run_cap_n": 1200.0,
+    "run_limit_m_s": 8.0,
+    "speculative_contact_distance_m": 0.0199999995529652,
+    "tail_s": 0.4,
+    "velocity_steps": 10
+  }
+}

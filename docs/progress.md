@@ -105,3 +105,23 @@ STATUS: CONTINUE
 **Next smallest task:** Run the same three off/three on trials at 40 coins to refine the 32–48 bracket. Leave all physics settings and gates unchanged.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: bracket the failure at forty coins
+
+**Task and failure criterion:** Test 40 coins between the previously passing 32 and failing 48 checkpoints, with three Push-off and three Push-on trials. A mismatched start, invalid command window, nonfinite sample, sampled slab crossing, or failed existing geometry gate prevents a pass. The five pinned game files and three harness files matched the hashes from the 48-coin run.
+
+**Files changed:** [The 40-coin result record](../results/native-pile-40.json) and this log only. The existing allocator staged the three-layer mound (21 + 15 + 4) at the shared player offset. No code, settings, masses, or gates changed.
+
+**Command and results:** `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --coins 40 --out "$OUT/matched"` completed all six matched trials. No sampled floor exit or slab crossing:
+
+- **Push off:** All three passed the native and stricter research gates, with no authored force. Worst nominal floor and pair overlap were both about 0.001 mm.
+- **Push on:** All three passed the native and 5 mm floor gates (0.638–1.702 mm floor overlap), but failed the 5 mm research pair gate (10.078–10.813 mm pair overlap). Each run recorded 90 Push commands with nonzero force. Peak sampled world coin speed was 9.393 m/s; the 8 m/s setting is a relative link limit.
+- No solver-reported player contact at the floor minimum in any trial. Floor-minimum flags do not identify the cause of coin-to-coin overlap. Verified SHA-256 for 14 raw files in `coin-native-40.g15Xv9`.
+
+**Benchmark record:** Fedora 45, Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d engine-reported debug build, Jolt, headless, 40 awake coins plus one awake player. Same 1200 N cap, 8 m/s relative-link setting, 2/10 solver steps, 20 mm slop and speculative distance, and coin CCD at a 0.25 penetration fraction. Each trial recorded 481 samples over 480 fixed steps (4 s). Instrumented wall medians / p99: Push off 0.815–0.896 / 1.885–2.322 ms; Push on 0.697–0.723 / 1.972–2.760 ms. Includes tracing and is not Hal capacity evidence.
+
+**Still unknown:** The cause of Push-on pair overlap, the transition between the tested 32-coin pass and 40-coin failure, sub-tick motion, live sandbox PGS, and Hal's headless/rendered capacity. The 40-coin peak pair overlap exceeded the 48-coin peak; no monotonic trend is assumed.
+
+**Next smallest task:** Test 36 coins with the same matched fixture and gates to narrow the 32–40 bracket.
+
+STATUS: CONTINUE
