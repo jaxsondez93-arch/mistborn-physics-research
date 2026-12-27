@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="Mistborn Primitive Lab"
+run/main_scene="res://lab.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=640
+window/stretch/mode="canvas_items"
+
+[physics]
+common/physics_ticks_per_second=120
+common/physics_interpolation=true
+3d/physics_engine="Jolt Physics"
+3d/default_gravity=9.81
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
