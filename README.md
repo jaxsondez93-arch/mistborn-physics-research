@@ -4,7 +4,7 @@ An unofficial Godot/Jolt research room for separating a fictional Push/Pull comm
 
 ## Play or select a fixture
 
-Use Godot 4.8 with Jolt. Open `project.godot` and run the project, or use `godot --path .` from this checkout. In Play, move the blue box with **WASD**, Push the orange body with **Space**, Pull with **Q**, and reset with **R**. Use the menu to run either free-pair geometry or the floor control, stick, slide, or lift fixture. The readout shows observed target velocity, not a solver verdict.
+Use Godot 4.8 with Jolt. Open `project.godot` and run the project, or use `godot --path .` from this checkout. In Play, move the blue box with **WASD**, Push the orange body with **Space**, Pull with **Q**, and reset with **R**. Use the menu to run either free-pair geometry or the floor control, stick, slide, or lift fixture. The readout shows observed target velocity, not a solver verdict. The lab allows the desktop's idle screen blanking.
 
 ## Reproduce the experiments
 
@@ -31,7 +31,7 @@ Replay only the pile fixtures at both rates:
 python3 tools/run_experiments.py --godot godot --pile-profile slop-1mm --out "$(mktemp -d)/slop-1mm"
 ```
 
-Available profiles are `default`, `slop-1mm`, `speculative-2mm`, `thin-contacts`, and `thin-contacts-iter`. Non-default profiles run in an isolated temporary project made from `project.godot`, `lab.gd`, and `lab.tscn`, with the exact `override.cfg` and requested settings preserved in `profile_settings.json`; the observed settings are validated before results are written. The scheduled report keeps its default verdicts under `cases` and reruns `slop-1mm` under `pile_slop_1mm`. The profile only changes Jolt's contact-position correction slop; it does not change the 5 mm diagnostic gate or the production game's defaults.
+The initial comparison used `default`, `slop-1mm`, `speculative-2mm`, `thin-contacts`, and `thin-contacts-iter`. See `--help` for later iteration profiles. Non-default profiles run in an isolated temporary project made from `project.godot`, `lab.gd`, and `lab.tscn`, with the exact `override.cfg` and requested settings preserved in `profile_settings.json`; the observed settings are validated before results are written. The scheduled report keeps its default verdicts under `cases` and reruns `slop-1mm` under `pile_slop_1mm`. The `slop-1mm` profile only changes Jolt's contact-position correction slop; it does not change the 5 mm diagnostic gate or the production game's defaults.
 
 ## Larger coin counts
 
@@ -48,6 +48,20 @@ godot --path . --script res://tools/coin_capacity.gd -- \
 ```
 
 Geometry uses synchronized world-space centers and velocities from upright cylinders. The gates are at most 5 mm of nominal floor and coin-to-coin overlap, no sampled full slab crossing, containment on the floor or within the assigned tile, and speed below 0.12 m/s over the last 0.15 s. When requested, timing repeats the same fixture without recording coin states: its p95 is wall time between consecutive headless physics callbacks and is compared with one tick's time budget. That's a machine-specific physics-loop measurement, not a solver-only time or an estimate of rendered performance. The output keeps binary state traces, run logs, and a JSON summary. The [Ubuntu capacity sweep](results/coin-capacity-ubuntu.json) preserves all tested checkpoints, including repeats and failures; larger sweeps are not part of the five-minute refresh.
+
+## Keep a larger pile supported
+
+`mound` places the same cylinders on one triangular footprint with at most four layers. Each upper position sits over three lower nominal disks. It is one connected pile, not the separated five-coin groups used for CPU capacity. The floor, coin mass, time windows, and 5 mm geometry gates are unchanged.
+
+```sh
+out=$(mktemp -d)
+python3 tools/run_capacity.py --godot godot --out "$out/top" --layout mound \
+  --coins 128 256 512 --profile iter-8-16-slop --load top --timing
+python3 tools/run_capacity.py --godot godot --out "$out/patch" --layout mound \
+  --coins 64 128 256 --profile iter-16-32-slop --load patch --timing
+```
+
+`top` preserves the concentrated 800 N downward force on one coin. `patch` spreads that same total force equally over the highest layer; it does not validate a single-coin Push. The `iter-8-16-slop` profile uses 8 Jolt position iterations, 16 velocity iterations, and 1 mm penetration slop. It passed the geometry checks for the 512-coin mound at both rates on Ubuntu; the 512-coin case did not meet the headless tick budget. This is an isolated lab profile, not a change to game defaults. The [support comparison](results/coin-pile-support.json) retains the original failure and the measured tradeoffs.
 
 ## Public refresh
 

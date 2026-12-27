@@ -29,6 +29,14 @@ PILE_PROFILES = {
     "speculative-2mm": {"speculative_contact_distance_m": .002},
     "thin-contacts": {"penetration_slop_m": .001, "speculative_contact_distance_m": .002},
     "thin-contacts-iter": {"penetration_slop_m": .001, "speculative_contact_distance_m": .002, "position_steps": 8},
+    "iter-2-16": {"velocity_steps": 16},
+    "iter-8-16-slop": {"position_steps": 8, "velocity_steps": 16, "penetration_slop_m": .001},
+    "iter-8-24": {"position_steps": 8, "velocity_steps": 24},
+    "iter-8-24-slop": {"position_steps": 8, "velocity_steps": 24, "penetration_slop_m": .001},
+    "iter-16-32": {"position_steps": 16, "velocity_steps": 32},
+    "iter-16-32-slop": {"position_steps": 16, "velocity_steps": 32, "penetration_slop_m": .001},
+    "iter-16-32-ccd": {"position_steps": 16, "velocity_steps": 32, "penetration_slop_m": .001,
+                       "ccd_max_penetration_fraction": .05},
 }
 PILE_DEFAULTS = {"penetration_slop_m": .02, "speculative_contact_distance_m": .02,
                  "position_steps": 2, "velocity_steps": 10, "ccd_max_penetration_fraction": .25}

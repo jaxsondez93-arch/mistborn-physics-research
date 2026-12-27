@@ -3,6 +3,8 @@ extends SceneTree
 const Lab := preload("res://lab.gd")
 const Room := preload("res://lab.tscn")
 const TILE_M := 1.2
+const MOUND_PITCH_M := 0.34
+const MOUND_LEVELS := 4
 const SETTLE_S := 0.1
 const MEASURE_S := 1.5
 const LOAD_START_S := 0.20
@@ -29,6 +31,9 @@ var load_end_step := 0
 var started_usec := 0
 var timing_samples := PackedInt64Array()
 var title_label: Label
+var highest_layer_count := 0
+var load_coin_count := 0
+var force_per_coin := Vector3.ZERO
 
 func _initialize() -> void:
 	if _parse_args(OS.get_cmdline_user_args()):
@@ -41,15 +46,21 @@ func _run() -> void:
 	lab.set_physics_process(false)
 	lab.set_process_unhandled_key_input(false)
 	floor_shape = lab._floor.get_child(0) as CollisionShape3D
-	var groups := int(coin_count / float(Lab.PILE_POSITIONS.size())) if layout == "grid" else 1
-	var cols := ceili(sqrt(float(groups)))
-	var rows := ceili(float(groups) / cols)
-	_make_coins(groups, cols, rows)
-	if layout == "grid":
-		var floor_mesh := lab._floor.get_child(1) as MeshInstance3D
-		var floor_size := Vector3(maxf(9.0, cols * TILE_M + 1.0), 0.25, maxf(7.0, rows * TILE_M + 1.0))
-		(floor_shape.shape as BoxShape3D).size = floor_size
-		(floor_mesh.mesh as BoxMesh).size = floor_size
+	if layout == "mound":
+		_make_mound()
+	else:
+		var groups := int(coin_count / float(Lab.PILE_POSITIONS.size())) if layout == "grid" else 1
+		var cols := ceili(sqrt(float(groups)))
+		var rows := ceili(float(groups) / cols)
+		_make_coins(groups, cols, rows)
+		if layout == "grid":
+			var floor_mesh := lab._floor.get_child(1) as MeshInstance3D
+			var floor_size := Vector3(maxf(9.0, cols * TILE_M + 1.0), 0.25, maxf(7.0, rows * TILE_M + 1.0))
+			(floor_shape.shape as BoxShape3D).size = floor_size
+			(floor_mesh.mesh as BoxMesh).size = floor_size
+	load_coin_count = 1 if load_kind == "top" else highest_layer_count if load_kind == "patch" else 0
+	if load_coin_count > 0:
+		force_per_coin = TOP_FORCE / float(load_coin_count)
 	if mode == "watch":
 		_prepare_view()
 	settle_steps = roundi(SETTLE_S * hz)
@@ -85,8 +96,8 @@ func _parse_args(args: PackedStringArray) -> bool:
 			return _bad("Unknown option: --" + key)
 	if options.has("layout"):
 		layout = options.layout
-	if layout not in ["stack", "grid"]:
-		return _bad("Expected --layout=stack or grid")
+	if layout not in ["stack", "grid", "mound"]:
+		return _bad("Expected --layout=stack, grid, or mound")
 	if options.has("coins"):
 		if not String(options.coins).is_valid_int():
 			return _bad("--coins must be an integer of at least five")
@@ -101,8 +112,10 @@ func _parse_args(args: PackedStringArray) -> bool:
 		return _bad("--hz must be 120 or 240")
 	if options.has("load"):
 		load_kind = options.load
-	if load_kind not in ["gravity", "top"]:
-		return _bad("--load must be gravity or top")
+	if load_kind not in ["gravity", "top", "patch"]:
+		return _bad("--load must be gravity, top, or patch")
+	if load_kind == "patch" and layout != "mound":
+		return _bad("Patch load requires mound layout")
 	var selected := ["trace", "timing", "watch"].filter(func(k): return options.has(k))
 	if selected.size() != 1:
 		return _bad("Specify exactly one of --trace, --timing, or --watch")
@@ -137,20 +150,66 @@ func _make_coins(groups: int, cols: int, rows: int) -> void:
 	for i in range(coins.size(), coin_count):
 		_add_coin(top + Vector3.UP * ((i + 1 - Lab.PILE_POSITIONS.size()) * 0.052))
 
+func _make_mound() -> void:
+	var side := 1
+	while _mound_capacity(side) < coin_count:
+		side += 1
+	var remaining := coin_count
+	var row_pitch := MOUND_PITCH_M * sqrt(3.0) * 0.5
+	for k in range(mini(side, MOUND_LEVELS)):
+		var layer_side := side - k
+		var candidates: Array[Vector3i] = []
+		for q in range(layer_side):
+			for r in range(layer_side - q):
+				var a := 3 * q - (layer_side - 1)
+				var b := 3 * r - (layer_side - 1)
+				candidates.append(Vector3i(a * a + a * b + b * b, q, r))
+		candidates.sort_custom(func(left: Vector3i, right: Vector3i) -> bool:
+			if left.x != right.x:
+				return left.x < right.x
+			if left.y != right.y:
+				return left.y < right.y
+			return left.z < right.z)
+		var take := mini(remaining, candidates.size())
+		remaining -= take
+		if remaining == 0:
+			highest_layer_count = take
+		# Fill a partial layer from its center, and keep its innermost coin last for the point load.
+		for i in range(take - 1, -1, -1):
+			var q := candidates[i].y
+			var r := candidates[i].z
+			var x := MOUND_PITCH_M * (q + 0.5 * r + 0.5 * k - 0.5 * (side - 1))
+			var z := row_pitch * (r + k / 3.0 - (side - 1) / 3.0)
+			_add_coin(Vector3(x, 0.025 + 0.052 * k, z))
+		if remaining == 0:
+			break
+
+func _mound_capacity(side: int) -> int:
+	var total := 0
+	for k in range(mini(side, MOUND_LEVELS)):
+		var width := side - k
+		total += (width * (width + 1)) >> 1
+	return total
+
 func _add_coin(center: Vector3) -> void:
 	var color := Lab.TARGET_COLOR if coins.size() == coin_count - 1 else Lab.PLAYER_COLOR
+	if mode == "watch" and load_kind == "patch" and coins.size() >= coin_count - highest_layer_count:
+		color = Lab.TARGET_COLOR
 	var body := lab._coin(center, true, color, false)
 	body.name = "CapacityCoin%d" % (coins.size() + 1)
 	coins.append(body)
 
 func _prepare_view() -> void:
-	root.title = "Mistborn · Coin capacity"
+	root.title = "Mistborn · Coin support" if layout == "mound" else "Mistborn · Coin capacity"
 	var controls := lab.get_node("HUD/Panel/Padding/Rows/Controls") as Control
 	controls.hide()
-	(lab.get_node("HUD/Panel/Padding/Rows/Title") as Label).text = "Coin Capacity Experiment"
+	(lab.get_node("HUD/Panel/Padding/Rows/Title") as Label).text = "Coin Capacity · %s" % layout.capitalize()
 	var instructions := lab.get_node("%Instructions") as Label
-	var force := "800 N on the top coin" if load_kind == "top" else "gravity only"
-	instructions.text = "%d coins · %s · %s" % [coin_count, "one pile" if layout == "stack" else "five-coin groups", force]
+	var force := "800 N on one coin" if load_kind == "top" else "gravity only"
+	if load_kind == "patch":
+		force = "800 N total across %d top coins" % load_coin_count
+	var layout_name := "one pile" if layout == "stack" else ("mound" if layout == "mound" else "five-coin groups")
+	instructions.text = "%d coins · %s · %s" % [coin_count, layout_name, force]
 	title_label = lab.get_node("%Readout") as Label
 	var camera := lab.get_node("View") as Camera3D
 	var floor_size := (floor_shape.shape as BoxShape3D).size
@@ -158,7 +217,21 @@ func _prepare_view() -> void:
 	var focus := Vector3.UP * (height * 0.48)
 	camera.position = focus + Vector3(4.5, 5.8, 8.0)
 	camera.look_at(focus)
-	camera.size = maxf(4.0, height + 1.8) if layout == "stack" else maxf(floor_size.x, floor_size.z) * 1.16
+	if layout == "stack":
+		camera.size = maxf(4.0, height + 1.8)
+	elif layout == "mound":
+		var min_x := coins[0].position.x
+		var max_x := min_x
+		var min_z := coins[0].position.z
+		var max_z := min_z
+		for body in coins:
+			min_x = minf(min_x, body.position.x)
+			max_x = maxf(max_x, body.position.x)
+			min_z = minf(min_z, body.position.z)
+			max_z = maxf(max_z, body.position.z)
+		camera.size = maxf(4.0, maxf(max_x - min_x, max_z - min_z) * 1.5 + 1.0)
+	else:
+		camera.size = maxf(floor_size.x, floor_size.z) * 1.16
 	_update_readout(0.0)
 
 func _sample_tick() -> void:
@@ -187,8 +260,9 @@ func _sample_tick() -> void:
 	if step >= last_step:
 		_complete()
 		return
-	if load_kind == "top" and step >= load_first_step and step < load_end_step:
-		coins[-1].apply_central_force(TOP_FORCE)
+	if load_coin_count > 0 and step >= load_first_step and step < load_end_step:
+		for i in range(coins.size() - load_coin_count, coins.size()):
+			coins[i].apply_central_force(force_per_coin)
 
 func _write_frame() -> void:
 	for body in coins:
@@ -216,7 +290,10 @@ func _write_settings() -> void:
 		"position_steps":ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/position_steps", 2),
 		"velocity_steps":ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/velocity_steps", 10),
 		"ccd_max_penetration_fraction":ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/continuous_cd_max_penetration", 0.25),
-		"load_start_s":LOAD_START_S, "load_stop_s":LOAD_STOP_S, "top_force_y_n":TOP_FORCE.y if load_kind == "top" else 0.0, "phase":"synchronized body state before outgoing command"})
+		"load_start_s":LOAD_START_S, "load_stop_s":LOAD_STOP_S, "top_force_y_n":TOP_FORCE.y if load_coin_count > 0 else 0.0,
+		"loaded_coin_count":load_coin_count,
+		"first_loaded_coin_index":coins.size() - load_coin_count + 1 if load_coin_count > 0 else 0,
+		"phase":"synchronized body state before outgoing command"})
 
 func _complete() -> void:
 	physics_frame.disconnect(_sample_tick)

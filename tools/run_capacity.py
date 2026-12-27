@@ -19,6 +19,7 @@ POSITIONS = ((-.19, .025, 0.), (.19, .025, 0.), (0., .025, .36),
              (0., .077, .10), (0., .129, .10))
 RADIUS, HALF_HEIGHT, MASS = .16, .025, .005
 TILE = 1.2
+MOUND_PITCH, MOUND_LEVELS = .34, 4
 MEASURE, SETTLE, TAIL = 1.5, .1, .15
 FLOOR_GATE = PAIR_GATE = .005
 SPEED_GATE = .12
@@ -35,6 +36,41 @@ def grid_shape(n):
 def grid_centers(n):
     groups, cols, rows = grid_shape(n)
     return [((g % cols - (cols - 1) / 2) * TILE, (g // cols - (rows - 1) / 2) * TILE) for g in range(groups)]
+
+
+def mound_layers(n):
+    side = 1
+    while True:
+        capacities = [j * (j + 1) // 2 for j in range(side, max(0, side - MOUND_LEVELS), -1)]
+        if sum(capacities) >= n:
+            break
+        side += 1
+    layers = []
+    for count in capacities:
+        take = min(count, n)
+        layers.append(take)
+        n -= take
+        if n == 0:
+            break
+    return side, layers
+
+
+def mound_template(side, layer_counts):
+    result = []
+    row_pitch = MOUND_PITCH * math.sqrt(3) / 2
+    for k, count in enumerate(layer_counts):
+        width = side - k
+        pairs = []
+        for q in range(width):
+            for r in range(width - q):
+                a, b = 3 * q - (width - 1), 3 * r - (width - 1)
+                pairs.append((a * a + a * b + b * b, q, r))
+        pairs.sort()
+        for _, q, r in reversed(pairs[:count]):
+            x = MOUND_PITCH * (q + .5 * r + .5 * k - .5 * (side - 1))
+            z = row_pitch * (r + k / 3. - (side - 1) / 3.)
+            result.append((x, HALF_HEIGHT + .052 * k, z))
+    return result
 
 
 def template(n, tiles):
@@ -65,10 +101,13 @@ def check_settings(settings, profile, layout, n, hz, load, mode):
     if layout == 'grid':
         _, cols, rows = grid_shape(n)
         width, depth = max(width, cols * TILE + 1.), max(depth, rows * TILE + 1.)
+    loaded_count = mound_layers(n)[1][-1] if load == 'patch' else 1 if load == 'top' else 0
     numbers = {'gravity_m_s2': 9.81, 'coin_radius_m': RADIUS, 'coin_height_m': 2 * HALF_HEIGHT,
                'coin_mass_kg': MASS, 'floor_top_y_m': 0., 'floor_bottom_y_m': -.25,
                'floor_width_m': width, 'floor_depth_m': depth, 'settle_s': SETTLE, 'measure_s': MEASURE,
-               'load_start_s': .2, 'load_stop_s': .45, 'top_force_y_n': -800. if load == 'top' else 0.,
+               'load_start_s': .2, 'load_stop_s': .45, 'top_force_y_n': -800. if load in ('top', 'patch') else 0.,
+               'loaded_coin_count': loaded_count,
+               'first_loaded_coin_index': (n - loaded_count + 1 if loaded_count else 0),
                **PILE_DEFAULTS, **PILE_PROFILES[profile]}
     for name, value in numbers.items():
         if not math.isclose(settings[name], value, rel_tol=1e-7, abs_tol=1e-7):
@@ -117,16 +156,20 @@ def vertical_sweep(state, peak):
 
 
 def grid_overlaps(state, peak, frame_contained):
-    if frame_contained:
-        for i, (x, y, z, *_v) in enumerate(state):
-            tile_end = (i // 5 + 1) * 5
-            for j in range(i + 1, tile_end):
-                neighbor = state[j]
-                vertical = 2 * HALF_HEIGHT - abs(neighbor[1] - y)
-                if vertical > peak:
-                    peak = max(peak, min(vertical, 2 * RADIUS - math.hypot(neighbor[0] - x, neighbor[2] - z)))
-        return peak
-    # If a disk leaves its tile, include cross-tile pairs: only neighboring diameter bins can overlap.
+    if not frame_contained:
+        return footprint_overlaps(state, peak)
+    for i, (x, y, z, *_v) in enumerate(state):
+        tile_end = (i // 5 + 1) * 5
+        for j in range(i + 1, tile_end):
+            neighbor = state[j]
+            vertical = 2 * HALF_HEIGHT - abs(neighbor[1] - y)
+            if vertical > peak:
+                peak = max(peak, min(vertical, 2 * RADIUS - math.hypot(neighbor[0] - x, neighbor[2] - z)))
+    return peak
+
+
+def footprint_overlaps(state, peak):
+    # Only neighboring diameter bins can contain overlapping horizontal projections.
     bins = {}
     for row in state:
         x, y, z = row[:3]
@@ -150,9 +193,14 @@ def reconstruct(trace, settings, layout, n, hz):
         raise ValueError(f'{trace.name}: expected {expected} bytes')
     fw, fd, top, bottom = (settings[k] for k in ('floor_width_m', 'floor_depth_m', 'floor_top_y_m', 'floor_bottom_y_m'))
     tiles = grid_centers(n) if layout == 'grid' else ()
-    poses = template(n, tiles)
+    if layout == 'mound':
+        side, layer_counts = mound_layers(n)
+        poses = mound_template(side, layer_counts)
+    else:
+        poses = template(n, tiles)
+        layer_counts = None
     peak_floor = peak_pair = final_height = tail_speed = initial_pos_err = initial_speed = 0.
-    slab_traversal = False
+    first_slab_traversal = None
     contained = True
     tail_start = round((MEASURE - TAIL) * hz)
     with trace.open('rb') as stream:
@@ -171,7 +219,9 @@ def reconstruct(trace, settings, layout, n, hz):
                 if frame == frames - 1:
                     final_height = max(final_height, y + HALF_HEIGHT)
                 peak_floor = max(peak_floor, top - (y - HALF_HEIGHT))
-                slab_traversal |= y + HALF_HEIGHT < bottom
+                if first_slab_traversal is None and y + HALF_HEIGHT < bottom:
+                    first_slab_traversal = {'step': frame, 'coin_index': i + 1, 'time_s': frame / hz,
+                                            'center_y_m': y, 'vertical_velocity_m_s': vy}
                 if abs(x) + RADIUS > fw / 2 or abs(z) + RADIUS > fd / 2:
                     frame_contained = False
                 if tiles:
@@ -179,11 +229,17 @@ def reconstruct(trace, settings, layout, n, hz):
                     if abs(x - gx) + RADIUS > TILE / 2 or abs(z - gz) + RADIUS > TILE / 2:
                         frame_contained = False
             contained &= frame_contained
-            peak_pair = grid_overlaps(state, peak_pair, frame_contained) if tiles else vertical_sweep(state, peak_pair)
+            if tiles:
+                peak_pair = grid_overlaps(state, peak_pair, frame_contained)
+            elif layout == 'mound':
+                peak_pair = footprint_overlaps(state, peak_pair)
+            else:
+                peak_pair = vertical_sweep(state, peak_pair)
     return {'peak_floor_overlap_m': peak_floor, 'peak_pair_overlap_m': peak_pair,
-            'slab_traversal': slab_traversal, 'contained': contained, 'final_height_above_floor_m': final_height,
-            'initial_template_error_m': initial_pos_err, 'initial_speed_m_s': initial_speed,
-            'tail_max_center_speed_m_s': tail_speed}
+            'slab_traversal': first_slab_traversal is not None, 'first_slab_traversal': first_slab_traversal,
+            'contained': contained, 'mound_initial_layer_counts': layer_counts,
+            'final_height_above_floor_m': final_height, 'initial_template_error_m': initial_pos_err,
+            'initial_speed_m_s': initial_speed, 'tail_max_center_speed_m_s': tail_speed}
 
 
 def timing_summary(ticks, hz, log):
@@ -201,11 +257,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--godot', required=True, type=Path)
     p.add_argument('--out', required=True, type=Path)
-    p.add_argument('--layout', choices=('stack', 'grid'), required=True)
+    p.add_argument('--layout', choices=('stack', 'grid', 'mound'), required=True)
     p.add_argument('--coins', type=int, nargs='+', required=True)
     p.add_argument('--rates', type=int, nargs='+', default=[120, 240])
-    p.add_argument('--profile', choices=('default', 'slop-1mm', 'both'), default='default')
-    p.add_argument('--load', choices=('gravity', 'top', 'both'), default='gravity')
+    p.add_argument('--profile', choices=(*PILE_PROFILES, 'both'), default='default')
+    p.add_argument('--load', choices=('gravity', 'top', 'patch', 'both', 'all'), default='gravity')
     p.add_argument('--timing', action='store_true')
     a = p.parse_args()
     repo = Path(__file__).resolve().parent.parent
@@ -217,15 +273,17 @@ def main():
     if len(set(a.coins)) != len(a.coins) or len(set(a.rates)) != len(a.rates):
         p.error('coin counts and tick rates must not repeat')
     godot = Path(godot).resolve()
-    if a.layout == 'grid' and (any(n % 5 for n in a.coins) or a.load in ('top', 'both')):
+    if a.layout == 'grid' and (any(n % 5 for n in a.coins) or a.load != 'gravity'):
         p.error('grid requires coin counts divisible by five and gravity-only load')
+    if a.layout != 'mound' and a.load in ('patch', 'all'):
+        p.error('patch and all loads require mound layout')
     out = a.out.expanduser().resolve()
     try:
         out.mkdir(parents=True, exist_ok=False)
     except FileExistsError:
         p.error(f'refusing to reuse existing output directory: {out}')
     profiles = ('default', 'slop-1mm') if a.profile == 'both' else (a.profile,)
-    loads = ('gravity', 'top') if a.load == 'both' else (a.load,)
+    loads = {'both': ('gravity', 'top'), 'all': ('gravity', 'top', 'patch')}.get(a.load, (a.load,))
     cases = []
     with tempfile.TemporaryDirectory(prefix='capacity-project-') as td:
         base = Path(td)
