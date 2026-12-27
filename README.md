@@ -19,6 +19,20 @@ Samples record position and linear/angular velocity in world coordinates before 
 
 The same runner also includes `coin_drop`, `coin_load`, `coin_sphere`, and `coin_sphere_excluded` in its normal `--lab=all` run. Coin fixtures settle for 0.1 s and measure for 0.5 s (the original fixtures remain 0.2 s). The drop has gravity but no authored load; the other coin cases use a prescribed 800 N downward load. The sphere pair compares otherwise matched 70 kg sphere/coin fixtures with and without their mutual collision exception, at each tick rate. Results report nominal signed coin bottom/top positions, sampled floor-slab crossing, and raw floor/Player contact incidence, including reports at the minimum-bottom sample. A fixed -5 mm nominal bottom-depth gate and ideal no-penetration reference are diagnostics, not proof that a solver contact report closes momentum. Geometry failures remain valid completed run data. Compare rates only within the same fixture; the sphere-exclusion comparison is same-rate, and any initial-condition mismatch is marked separately. To reproduce all fixtures, use the command above; no extra flag is needed.
 
+## Synthetic coin-pile profile replay
+
+The normal `--lab=all` run now includes `pile_gravity` and `pile_load` at 120 and 240 Hz. The five rotation-locked cylinders have declared template centers and use the synthetic lab floor; there is no player, collision exception, game controller, or claim that this reproduces an actual game pile. Gravity is held off during the 0.1 s initialization, then the fixtures are sampled synchronously for 0.75 s. The load fixture prescribes a -800 N world-Y force on coin 5 only over [0.20, 0.45) s; the gravity fixture has no authored force.
+
+The runner reports the nominal floor and fixed-upright pair clearances, most-negative values and locations, initial template conformance, sampled slab traversal, and endpoint speed. Those are C reconstructions compared with independent D nonpenetration geometry; raw contact reports are B solver estimates, not proof of closure. Unknown uncertainty remains unknown. Failed geometric gates remain recorded and do not change the production game's solver settings.
+
+Replay only the pile fixtures at both rates:
+
+```sh
+python3 tools/run_experiments.py --godot godot --pile-profile slop-1mm --out "$(mktemp -d)/slop-1mm"
+```
+
+Available profiles are `default`, `slop-1mm`, `speculative-2mm`, `thin-contacts`, and `thin-contacts-iter`. Non-default profiles run in an isolated temporary project made from `project.godot`, `lab.gd`, and `lab.tscn`, with the exact `override.cfg` and requested settings preserved in `profile_settings.json`; the observed settings are validated before results are written. The scheduled report keeps its default verdicts under `cases` and reruns `slop-1mm` under `pile_slop_1mm`. The profile only changes Jolt's contact-position correction slop; it does not change the 5 mm diagnostic gate or the production game's defaults.
+
 ## Public refresh
 
 [GitHub Actions](../../actions) schedules the same synthetic fixtures every five minutes. GitHub can delay scheduled runs. When summarized observations change, the run archives its raw samples and updates `results/latest.json`; unchanged runs do not add commits or duplicate artifacts. A physics failure remains in the results; an incomplete or invalid run does not replace the last complete report. The workflow does not sync personal folders, game worktrees, or research diagrams.

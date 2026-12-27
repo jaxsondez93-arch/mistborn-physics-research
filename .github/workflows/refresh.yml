@@ -46,7 +46,14 @@ jobs:
         shell: bash
         run: |
           out="$RUNNER_TEMP/mistborn-results"
-          python3 tools/run_experiments.py --godot "$RUNNER_TEMP/$GODOT_ASSET" --out "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+          godot="$RUNNER_TEMP/$GODOT_ASSET"
+          python3 tools/run_experiments.py --godot "$godot" --out "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+          printf '\n### Coin pile with 1 mm Jolt slop\n' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/run_experiments.py --godot "$godot" --pile-profile slop-1mm \
+            --out "$out/slop-1mm" | tee -a "$GITHUB_STEP_SUMMARY"
+          jq --slurpfile profile "$out/slop-1mm/latest.json" '. + {pile_slop_1mm: $profile[0]}' \
+            "$out/latest.json" > "$out/combined.json"
+          mv "$out/combined.json" "$out/latest.json"
           if cmp -s results/latest.json "$out/latest.json"; then
             echo changed=false >> "$GITHUB_OUTPUT"
           else
@@ -60,6 +67,8 @@ jobs:
           path: |
             ${{ runner.temp }}/mistborn-results/raw.json
             ${{ runner.temp }}/mistborn-results/latest.json
+            ${{ runner.temp }}/mistborn-results/slop-1mm/raw.json
+            ${{ runner.temp }}/mistborn-results/slop-1mm/profile_settings.json
           if-no-files-found: error
           retention-days: 7
       - name: Publish the changed summary only

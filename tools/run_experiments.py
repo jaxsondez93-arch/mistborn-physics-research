@@ -1,22 +1,37 @@
 #!/usr/bin/env python3
-"""Run and summarize reproducible free-pair and floor experiments in Godot."""
+"""Run and summarize reproducible free-pair, floor, and coin experiments in Godot."""
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
 import math
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 OLD_CASES = ("pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift")
 COIN_CASES = ("coin_drop", "coin_load", "coin_sphere", "coin_sphere_excluded")
-CASES = OLD_CASES + COIN_CASES
+PILE_CASES = ("pile_gravity", "pile_load")
+CASES = OLD_CASES + COIN_CASES + PILE_CASES
 RATES = (120, 240)
 MEASURE = 0.2
 COIN_MEASURE = 0.5
+PILE_MEASURE = 0.75
 SETTLE = 0.1
+PILE_POSITIONS = [[-.19, .025, 0.0], [.19, .025, 0.0], [0.0, .025, .36],
+                  [0.0, .077, .10], [0.0, .129, .10]]
+PILE_PROFILES = {
+    "default": {},
+    "slop-1mm": {"penetration_slop_m": .001},
+    "speculative-2mm": {"speculative_contact_distance_m": .002},
+    "thin-contacts": {"penetration_slop_m": .001, "speculative_contact_distance_m": .002},
+    "thin-contacts-iter": {"penetration_slop_m": .001, "speculative_contact_distance_m": .002, "position_steps": 8},
+}
+PILE_DEFAULTS = {"penetration_slop_m": .02, "speculative_contact_distance_m": .02,
+                 "position_steps": 2, "velocity_steps": 10, "ccd_max_penetration_fraction": .25}
 COIN_RADIUS = 0.16
 COIN_HALF_HEIGHT = 0.025
 COIN_MASS = 0.005
@@ -76,7 +91,33 @@ def rounded(x):
     return x
 
 
-def check_settings(case, hz, s):
+def check_settings(case, hz, s, profile="default"):
+    if case in PILE_CASES:
+        load = case == "pile_load"
+        expected = {"hz": hz, "dt_s": 1 / hz, "measure_s": PILE_MEASURE, "settle_s": SETTLE,
+                    "gravity_m_s2": GRAVITY, "radius_m": COIN_RADIUS, "target_mass_kg": COIN_MASS,
+                    "player_mass_kg": 0.0, "target_half_height_m": COIN_HALF_HEIGHT,
+                    "floor_bottom_y_m": -.25, "target_ccd": True, "coin_count": 5,
+                    **PILE_DEFAULTS, **PILE_PROFILES[profile]}
+        if load:
+            expected.update(load_start_s=.2, load_stop_s=.45, loaded_coin_index=5)
+        for key, value in expected.items():
+            actual = s.get(key)
+            if isinstance(value, bool):
+                valid = actual is value
+            else:
+                try:
+                    valid = math.isclose(float(actual), value, rel_tol=0.0, abs_tol=1e-7)
+                except (TypeError, ValueError):
+                    valid = False
+            if not valid:
+                raise ValueError(f"unexpected {key} for {case} at {hz} Hz: {actual}")
+        force = [0.0, -800.0, 0.0] if load else ZERO
+        if (not isinstance(s.get("engine"), str) or not s["engine"]
+                or not close(vec(s["force_n"]), force, 1e-6)
+                or not close(vec(s["target_impulse_ns"]), ZERO, 1e-7)):
+            raise ValueError(f"unexpected actuator or engine settings for {case} at {hz} Hz")
+        return
     if case in COIN_CASES:
         sphere = case in ("coin_sphere", "coin_sphere_excluded")
         drop = case == "coin_drop"
@@ -116,16 +157,18 @@ def check_settings(case, hz, s):
         raise ValueError(f"unexpected actuator or engine settings for {case} at {hz} Hz")
 
 
-def run_rate(godot, repo, out, hz):
-    cmd = [str(godot), "--headless", "--path", str(repo), "--fixed-fps", "240", "--", "--lab=all", f"--hz={hz}"]
+def run_rate(godot, repo, out, hz, cases=CASES, project=None, profile="default"):
+    project = project or repo
+    suite = "piles" if cases == PILE_CASES else "all"
+    cmd = [str(godot), "--headless", "--path", str(project), "--fixed-fps", "240", "--", f"--lab={suite}", f"--hz={hz}"]
     try:
         cp = subprocess.run(cmd, cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, encoding="utf-8", errors="replace", timeout=20, check=False)
-        (out / f"godot_{hz}.stdout.log").write_text(cp.stdout, encoding="utf-8")
-        (out / f"godot_{hz}.stderr.log").write_text(cp.stderr, encoding="utf-8")
+        (out / f"godot_{profile}_{hz}.stdout.log").write_text(cp.stdout, encoding="utf-8")
+        (out / f"godot_{profile}_{hz}.stderr.log").write_text(cp.stderr, encoding="utf-8")
     except subprocess.TimeoutExpired as e:
-        (out / f"godot_{hz}.stdout.log").write_text((e.stdout or "").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), encoding="utf-8")
-        (out / f"godot_{hz}.stderr.log").write_text((e.stderr or "").decode(errors="replace") if isinstance(e.stderr, bytes) else (e.stderr or ""), encoding="utf-8")
+        (out / f"godot_{profile}_{hz}.stdout.log").write_text((e.stdout or "").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), encoding="utf-8")
+        (out / f"godot_{profile}_{hz}.stderr.log").write_text((e.stderr or "").decode(errors="replace") if isinstance(e.stderr, bytes) else (e.stderr or ""), encoding="utf-8")
         raise ValueError(f"Godot timed out at {hz} Hz (20 s)")
     if cp.returncode:
         raise ValueError(f"Godot exited {cp.returncode} at {hz} Hz; see preserved logs")
@@ -136,14 +179,14 @@ def run_rate(godot, repo, out, hz):
                 events.append(json.loads(line[4:]))
             except json.JSONDecodeError as e:
                 raise ValueError(f"invalid LAB JSON at {hz} Hz: {e}") from e
-    expected = sum(1 + int(round((COIN_MEASURE if c in COIN_CASES else MEASURE) * hz)) + 1 for c in CASES)
+    expected = sum(1 + int(round((PILE_MEASURE if c in PILE_CASES else COIN_MEASURE if c in COIN_CASES else MEASURE) * hz)) + 1 for c in cases)
     if len(events) != expected:
         raise ValueError(f"expected {expected} LAB records at {hz} Hz, got {len(events)}; see preserved logs")
-    grouped = {c: {"settings": [], "samples": []} for c in CASES}
+    grouped = {c: {"settings": [], "samples": []} for c in cases}
     for e in events:
         case = e.get("case")
         if case not in grouped:
-            raise ValueError(f"unexpected case {case!r} at {hz} Hz")
+            raise ValueError(f"unexpected case {case} at {hz} Hz")
         kind = e.get("kind")
         if kind == "settings":
             grouped[case]["settings"].append(e)
@@ -152,17 +195,26 @@ def run_rate(godot, repo, out, hz):
         else:
             raise ValueError(f"unexpected LAB record kind {kind!r}")
     for case, g in grouped.items():
-        sample_count = int(round((COIN_MEASURE if case in COIN_CASES else MEASURE) * hz)) + 1
+        sample_count = int(round((PILE_MEASURE if case in PILE_CASES else COIN_MEASURE if case in COIN_CASES else MEASURE) * hz)) + 1
         if len(g["settings"]) != 1 or len(g["samples"]) != sample_count:
             raise ValueError(f"incomplete records for {case} at {hz} Hz")
-        check_settings(case, hz, g["settings"][0])
+        check_settings(case, hz, g["settings"][0], profile)
         g["samples"].sort(key=lambda s: s.get("step", -1))
         for i, s in enumerate(g["samples"]):
             if s.get("step") != i or s.get("hz") != hz or s.get("case") != case:
                 raise ValueError(f"invalid sample sequence for {case} at {hz} Hz")
             if not math.isclose(float(s.get("time_s", -1)), i / hz, abs_tol=1e-9):
                 raise ValueError(f"invalid sample time for {case} at step {i}")
-            for body in (s.get("player"), s.get("target")):
+            if case in PILE_CASES:
+                active = case == "pile_load" and round(.2 * hz) <= i < round(.45 * hz)
+                if not close(vec(s["outgoing_top_force_n"]), [0.0, -800.0, 0.0] if active else ZERO, 1e-6):
+                    raise ValueError(f"unexpected pile force for {case} at step {i} ({hz} Hz)")
+                bodies = s["coins"]
+                if not isinstance(bodies, list) or len(bodies) != len(PILE_POSITIONS):
+                    raise ValueError(f"invalid pile coin list for {case}")
+            else:
+                bodies = (s["player"], s["target"])
+            for body in bodies:
                 if body is None:
                     continue
                 for field in ("position_m", "velocity_m_s", "angular_velocity_rad_s"):
@@ -256,6 +308,56 @@ def floor_summary(case, g):
             "verdict": verdict}
 
 
+def pile_summary(case, g):
+    samples = g["samples"]
+    settings = g["settings"][0]
+    min_floor = (float("inf"), None)
+    min_pair = (float("inf"), None)
+    first_below = None
+    for step, sample in enumerate(samples):
+        coins = sample["coins"]
+        for i, coin in enumerate(coins):
+            a = coin["position_m"]
+            gap = a[1] - COIN_HALF_HEIGHT
+            if gap < min_floor[0]:
+                min_floor = (gap, (i + 1, step))
+            if first_below is None and a[1] + COIN_HALF_HEIGHT < -.25:
+                first_below = (i + 1, step)
+            for j in range(i + 1, len(coins)):
+                b = coins[j]["position_m"]
+                gap = max(math.hypot(a[0] - b[0], a[2] - b[2]) - 2 * COIN_RADIUS,
+                          abs(a[1] - b[1]) - 2 * COIN_HALF_HEIGHT)
+                if gap < min_pair[0]:
+                    min_pair = (gap, (i + 1, j + 1, step))
+    init_ok = all(close(coin["position_m"], template, .0002) and norm(coin["velocity_m_s"]) <= .002
+                  for coin, template in zip(samples[0]["coins"], PILE_POSITIONS))
+    gates = {"minimum_floor_gap_ge_minus_5mm": min_floor[0] >= PENETRATION_GATE,
+             "minimum_pair_gap_ge_minus_5mm": min_pair[0] >= PENETRATION_GATE,
+             "no_sampled_traversal_below_slab": first_below is None}
+    verdict = ("PASS" if all(gates.values()) else "FAIL") if init_ok else "UNVERIFIED: initial-condition confound"
+    final_coins = samples[-1]["coins"]
+    final_speed = max(norm(coin["velocity_m_s"]) for coin in final_coins)
+    load_coin = final_coins[4]
+    return {"case": case, "hz": int(settings["hz"]),
+            "classification": {"states": "A", "contacts": "B solver estimates", "geometry": "C", "ideal_nonpenetration": "D"},
+            "evidence": {"system_boundary": "five synthetic rotation-locked cylinders and static lab floor; no player, contact exceptions, or game controller",
+                         "state_source": "synchronized direct world-state samples; solver contact fields are B estimates only",
+                         "interval": f"{PILE_MEASURE} s from t=0 release after {SETTLE} s initialization",
+                         "geometry": "nominal upright cylinders; floor signed gap y-.025; pair signed gap max(hypot(dx,dz)-.32, abs(dy)-.05)",
+                         "reference_assumptions": "independent rigid nonpenetration with fixed upright axes; uncertainty unknown"},
+            "measured": {"minimum_floor_gap_m": min_floor[0], "minimum_floor_gap_coin_index": min_floor[1][0],
+                         "minimum_floor_gap_time_s": samples[min_floor[1][1]]["time_s"],
+                         "minimum_pair_gap_m": min_pair[0], "minimum_pair_indices": min_pair[1][:2],
+                         "minimum_pair_gap_time_s": samples[min_pair[1][2]]["time_s"],
+                         "sampled_traversal_below_slab": first_below is not None, "first_below_slab_coin_step": first_below,
+                         "initial_conditions_match_template": init_ok, "final_max_center_speed_m_s": final_speed,
+                         "top_coin_endpoint_position_m": load_coin["position_m"], "top_coin_endpoint_velocity_m_s": load_coin["velocity_m_s"],
+                         "raw_contact_reports_at_min_floor": samples[min_floor[1][1]]["coins"][min_floor[1][0]-1].get("contacts"),
+                         "raw_contact_reports_at_min_pair": [samples[min_pair[1][2]]["coins"][k-1].get("contacts") for k in min_pair[1][:2]]},
+            "gates": gates, "settings": settings,
+            "verdict": verdict}
+
+
 def coin_summary(case, g):
     samples = g["samples"]
     settings = g["settings"][0]
@@ -316,10 +418,27 @@ def coin_summary(case, g):
             "verdict": verdict}
 
 
+def make_profile_project(repo, project, out, profile):
+    for name in ("project.godot", "lab.gd", "lab.tscn"):
+        shutil.copy2(repo / name, project / name)
+    values = {**PILE_DEFAULTS, **PILE_PROFILES[profile]}
+    setting_map = {"penetration_slop_m": "penetration_slop",
+                   "speculative_contact_distance_m": "speculative_contact_distance",
+                   "position_steps": "position_steps", "velocity_steps": "velocity_steps",
+                   "ccd_max_penetration_fraction": "continuous_cd_max_penetration"}
+    override = "[physics]\n\n" + "".join(
+        f"jolt_physics_3d/simulation/{path}={values[key]}\n" for key, path in setting_map.items())
+    (project / "override.cfg").write_text(override, encoding="utf-8")
+    (out / "profile_settings.json").write_text(json.dumps({"profile": profile, "override_cfg": override,
+                                                           "settings": values}, indent=2) + "\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--pile-profile", choices=tuple(PILE_PROFILES), default=None,
+                        help="run only pile_gravity/pile_load at both rates under a temporary solver profile")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parent.parent
     executable = shutil.which(str(args.godot.expanduser()))
@@ -333,21 +452,33 @@ def main():
         parser.error(f"refusing to reuse existing output directory: {out}")
     try:
         all_groups = {}
-        for hz in RATES:
-            _, groups = run_rate(godot, repo, out, hz)
-            for case, group in groups.items():
-                all_groups[(case, hz)] = group
+        cases = PILE_CASES if args.pile_profile else CASES
+        profile = args.pile_profile or "default"
+        project_dir = (tempfile.TemporaryDirectory(prefix="pile-project-")
+                       if profile != "default" else nullcontext(str(repo)))
+        with project_dir as path:
+            project = Path(path)
+            if profile != "default":
+                make_profile_project(repo, project, out, profile)
+            for hz in RATES:
+                _, groups = run_rate(godot, repo, out, hz, cases, project, profile)
+                for case, group in groups.items():
+                    all_groups[(case, hz)] = group
         results = []
         for hz in RATES:
-            for case in CASES:
+            for case in cases:
                 group = all_groups[(case, hz)]
                 if case.startswith("pair_"):
                     results.append(pair_summary(case, group))
+                elif case in PILE_CASES:
+                    results.append(pile_summary(case, group))
                 elif case in COIN_CASES:
                     results.append(coin_summary(case, group))
                 else:
                     results.append(floor_summary(case, group))
         for case in ("floor_control", "floor_stick", "floor_slide", "floor_lift"):
+            if case not in cases:
+                continue
             r0, r1 = [next(x for x in results if x["case"] == case and x["hz"] == hz) for hz in RATES]
             s0, s1 = all_groups[(case, 120)]["samples"][0], all_groups[(case, 240)]["samples"][0]
             x0, x1 = state(s0["target"]), state(s1["target"])
@@ -362,6 +493,8 @@ def main():
                 r["cross_rate_endpoint"] = {"position_difference_m": endpoint_pos, "velocity_difference_m_s": endpoint_vel,
                                              "pass": endpoint_pos <= .010 and endpoint_vel <= .025}
         for case in ("coin_sphere", "coin_sphere_excluded"):
+            if case not in cases:
+                continue
             r0, r1 = [next(x for x in results if x["case"] == case and x["hz"] == hz) for hz in RATES]
             initial_values = [all_groups[(case, hz)]["samples"][0] for hz in RATES]
             pos_diff = norm(sub(state(initial_values[0]["player"])[0], state(initial_values[1]["player"])[0]))
@@ -374,6 +507,8 @@ def main():
                 if not matched:
                     r["verdict"] = "UNVERIFIED: cross-rate initial-condition confound"
         for hz in RATES:
+            if "coin_sphere" not in cases:
+                break
             inc = next(x for x in results if x["case"] == "coin_sphere" and x["hz"] == hz)
             exc = next(x for x in results if x["case"] == "coin_sphere_excluded" and x["hz"] == hz)
             difference = exc["measured"]["minimum_nominal_bottom_y_m"] - inc["measured"]["minimum_nominal_bottom_y_m"]
@@ -385,11 +520,13 @@ def main():
             inc["matched_sphere_comparison"] = dict(comparison, comparison_case="coin_sphere_excluded")
             exc["matched_sphere_comparison"] = dict(comparison, comparison_case="coin_sphere")
         summary = {"schema_version": 1, "rates_hz": list(RATES), "measure_s": MEASURE,
-                   "case_measure_s": {case: COIN_MEASURE if case in COIN_CASES else MEASURE for case in CASES},
-                   "engines": {str(hz): all_groups[("pair_central", hz)]["settings"][0]["engine"] for hz in RATES},
-                   "cases": [rounded(x) for x in results]}
+                   "case_measure_s": {case: PILE_MEASURE if case in PILE_CASES else COIN_MEASURE if case in COIN_CASES else MEASURE for case in cases},
+                   "engines": {str(hz): all_groups[(cases[0], hz)]["settings"][0]["engine"] for hz in RATES},
+                   "profile": profile, "cases": [rounded(x) for x in results]}
         # Full parsed output, including every sample and settings record, remains local to this run.
-        raw = {str(hz): [e for case in CASES for e in all_groups[(case, hz)]["settings"] + all_groups[(case, hz)]["samples"]] for hz in RATES}
+        raw = {str(hz): [e for case in cases for e in all_groups[(case, hz)]["settings"] + all_groups[(case, hz)]["samples"]] for hz in RATES}
+        raw["geometric_diagnostics"] = [rounded(x) for x in results if x["case"] in PILE_CASES]
+        raw["profile_settings"] = {"profile": profile, "settings": {**PILE_DEFAULTS, **PILE_PROFILES[profile]}}
         (out / "raw.json").write_text(json.dumps(raw, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         (out / "latest.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         for r in results:

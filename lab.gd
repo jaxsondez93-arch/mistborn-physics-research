@@ -1,7 +1,7 @@
 extends Node3D
 
-const CASES: Array[String] = ["play", "pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift", "coin_drop", "coin_load", "coin_sphere", "coin_sphere_excluded"]
-const LABELS: Array[String] = ["Play · push and pull", "Free pair · common line", "Free pair · raised line", "Floor · no push", "Floor · stick", "Floor · slide", "Floor · lift off", "Coin · drop", "Coin · prescribed load", "Coin · sphere press", "Coin · sphere press excluded"]
+const CASES: Array[String] = ["play", "pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift", "coin_drop", "coin_load", "coin_sphere", "coin_sphere_excluded", "pile_gravity", "pile_load"]
+const LABELS: Array[String] = ["Play · push and pull", "Free pair · common line", "Free pair · raised line", "Floor · no push", "Floor · stick", "Floor · slide", "Floor · lift off", "Coin · drop", "Coin · prescribed load", "Coin · sphere press", "Coin · sphere press excluded", "Pile · gravity only", "Pile · prescribed top load"]
 const LOADS := {
 	"floor_control": Vector3.ZERO,
 	"floor_stick": Vector3(3.0, -2.19, 0.0),
@@ -17,6 +17,10 @@ const COIN_RADIUS := 0.16
 const COIN_HEIGHT := 0.05
 const COIN_MASS := 0.005
 const COIN_LOAD := Vector3(0.0, -800.0, 0.0)
+const PILE_POSITIONS: Array[Vector3] = [Vector3(-0.19, 0.025, 0.0), Vector3(0.19, 0.025, 0.0), Vector3(0.0, 0.025, 0.36), Vector3(0.0, 0.077, 0.10), Vector3(0.0, 0.129, 0.10)]
+const PILE_MEASURE_S := 0.75
+const PILE_LOAD_START_S := 0.20
+const PILE_LOAD_STOP_S := 0.45
 const PAIR_KICK := Vector3(0.2, 0.0, 0.0)
 const PLAYER_COLOR := Color(0.16, 0.7, 0.96)
 const TARGET_COLOR := Color(1.0, 0.48, 0.13)
@@ -29,6 +33,9 @@ const TARGET_COLOR := Color(1.0, 0.48, 0.13)
 var _floor: StaticBody3D
 var _player: RigidBody3D
 var _target: RigidBody3D
+var _pile: Array[RigidBody3D] = []
+var _pile_load_first_step := 0
+var _pile_load_end_step := 0
 var _pending := "play"
 var _fixture := ""
 var _batch: Array[String] = []
@@ -53,6 +60,8 @@ func _ready() -> void:
 		_emit_trace = true
 		if selection == "all":
 			_batch.assign(CASES.slice(1))
+		elif selection == "piles":
+			_batch.assign(["pile_gravity", "pile_load"])
 		elif selection != "play" and CASES.has(selection):
 			_batch.append(selection)
 		else:
@@ -96,14 +105,21 @@ func _physics_process(delta: float) -> void:
 	_step += 1
 	if _step < 0:
 		return
+	if _step == 0:
+		for body in _pile:
+			body.gravity_scale = 1.0
+	var pile_load_active := _fixture == "pile_load" and _step >= _pile_load_first_step and _step < _pile_load_end_step
 	if _emit_trace:
 		if _step == 0:
 			_emit_settings(delta)
-		_sample(delta)
+		_sample(delta, COIN_LOAD if pile_load_active else Vector3.ZERO)
 	if _step == _last_step:
 		_finished = true
 		var v := _target.linear_velocity
-		_readout.text = "%.3f s · target velocity (%.3f, %.3f, %.3f) m/s" % [COIN_MEASURE_S if _fixture.begins_with("coin_") else MEASURE_S, v.x, v.y, v.z]
+		if _fixture.begins_with("pile_"):
+			_readout.text = "%.3f s · top coin Y %.4f m · speed %.4f m/s" % [PILE_MEASURE_S, _target.global_position.y, v.length()]
+		else:
+			_readout.text = "%.3f s · target velocity (%.3f, %.3f, %.3f) m/s" % [COIN_MEASURE_S if _fixture.begins_with("coin_") else MEASURE_S, v.x, v.y, v.z]
 		if not _batch.is_empty():
 			_pending = _batch.pop_front()
 		elif _emit_trace:
@@ -119,6 +135,9 @@ func _physics_process(delta: float) -> void:
 				_player.gravity_scale = 1.0
 		if _fixture != "coin_drop":
 			_target.apply_central_force(COIN_LOAD)
+	elif not _pile.is_empty():
+		if pile_load_active:
+			_target.apply_central_force(COIN_LOAD)
 	else:
 		_target.apply_central_force(LOADS[_fixture])
 
@@ -128,9 +147,10 @@ func _start(id: String) -> void:
 		old.queue_free()
 	_fixture = id
 	_player = null
+	_pile.clear()
 	_finished = false
 	_step = -roundi(SETTLE_S * Engine.physics_ticks_per_second)
-	_last_step = roundi((COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S) * Engine.physics_ticks_per_second)
+	_last_step = roundi(PILE_MEASURE_S * Engine.physics_ticks_per_second) if id.begins_with("pile_") else roundi((COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S) * Engine.physics_ticks_per_second)
 	_picker.select(CASES.find(id))
 	_readout.text = ""
 	if id == "play":
@@ -150,22 +170,31 @@ func _start(id: String) -> void:
 				_player.add_collision_exception_with(_target)
 				_target.add_collision_exception_with(_player)
 		_instructions.text = "Coin · prescribed world load: (0, -800, 0) N" if not drop else "Coin · gravity release, no authored load"
+	elif id.begins_with("pile_"):
+		for i in range(PILE_POSITIONS.size()):
+			var body := _coin(PILE_POSITIONS[i], true, TARGET_COLOR if i == 4 else PLAYER_COLOR, false)
+			body.name = "PileCoin%d" % (i + 1)
+			_pile.append(body)
+		_target = _pile.back()
+		_pile_load_first_step = roundi(PILE_LOAD_START_S * Engine.physics_ticks_per_second)
+		_pile_load_end_step = roundi(PILE_LOAD_STOP_S * Engine.physics_ticks_per_second)
+		_instructions.text = "Five locked cylinders · gravity release at t=0" if id == "pile_gravity" else "Five locked cylinders · (0, -800, 0) N on #5 during [0.20, 0.45) s"
 	else:
 		_target = _body("Load", Vector3(0, RADIUS, 0), 1.0, false, true, TARGET_COLOR)
 		var force: Vector3 = LOADS[id]
 		_instructions.text = "Prescribed world load: (%.2f, %.2f, 0) N" % [force.x, force.y]
 	if id != "play":
-		_readout.text = "Settling for 0.1 s · recording the next %.1f s" % (COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S)
+		_readout.text = "Settling for 0.1 s · recording the next %.2f s" % (PILE_MEASURE_S if id.begins_with("pile_") else COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S)
 
-func _coin(center: Vector3, hold_gravity: bool, color: Color) -> RigidBody3D:
+func _coin(center: Vector3, hold_gravity: bool, color: Color, lock_horizontal := true) -> RigidBody3D:
 	var body := RigidBody3D.new()
 	body.name = "Coin"
 	body.position = center
 	body.mass = COIN_MASS
 	body.gravity_scale = 0.0 if hold_gravity else 1.0
 	body.lock_rotation = true
-	body.axis_lock_linear_x = true
-	body.axis_lock_linear_z = true
+	body.axis_lock_linear_x = lock_horizontal
+	body.axis_lock_linear_z = lock_horizontal
 	body.continuous_cd = true
 	body.can_sleep = false
 	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
@@ -297,36 +326,52 @@ func _emit_settings(dt: float) -> void:
 	var coin := _fixture.begins_with("coin_")
 	var force: Vector3 = COIN_LOAD if coin and _fixture != "coin_drop" else LOADS.get(_fixture, Vector3.ZERO)
 	_emit({"kind": "settings", "dt_s": dt, "engine": Engine.get_version_info().string,
-		"measure_s": COIN_MEASURE_S if coin else MEASURE_S, "settle_s": SETTLE_S,
-		"radius_m": COIN_RADIUS if coin else RADIUS, "friction": FRICTION,
+		"measure_s": PILE_MEASURE_S if _fixture.begins_with("pile_") else COIN_MEASURE_S if coin else MEASURE_S, "settle_s": SETTLE_S,
+		"radius_m": COIN_RADIUS if coin or _fixture.begins_with("pile_") else RADIUS, "friction": FRICTION,
 		"gravity_m_s2": 0.0 if _fixture.begins_with("pair_") else _gravity,
 		"target_mass_kg": _target.mass,
 		"player_mass_kg": _player.mass if _player != null else 0.0,
-		"force_n": _xyz(force),
+		"force_n": _xyz(Vector3.ZERO if _fixture == "pile_gravity" else COIN_LOAD if _fixture == "pile_load" else force),
 		"target_impulse_ns": _xyz(PAIR_KICK if _fixture.begins_with("pair_") else Vector3.ZERO),
-		"target_half_height_m": COIN_HEIGHT * 0.5 if coin else null,
+		"target_half_height_m": COIN_HEIGHT * 0.5 if coin or _fixture.begins_with("pile_") else null,
 		"floor_bottom_y_m": -0.25,
 		"target_ccd": _target.continuous_cd,
 		"player_target_collision_excluded": _fixture == "coin_sphere_excluded",
 		"penetration_slop_m": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/penetration_slop", 0.02),
+		"speculative_contact_distance_m": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/speculative_contact_distance", 0.02),
+		"position_steps": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/position_steps", 2),
+		"velocity_steps": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/velocity_steps", 10),
+		"coin_count": 5 if _fixture.begins_with("pile_") else null,
+		"load_start_s": PILE_LOAD_START_S if _fixture == "pile_load" else null,
+		"load_stop_s": PILE_LOAD_STOP_S if _fixture == "pile_load" else null,
+		"loaded_coin_index": 5 if _fixture == "pile_load" else null,
 		"ccd_max_penetration_fraction": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/continuous_cd_max_penetration", 0.25),
 		"frame": "Godot world; positive Y up; slab top at Y=0",
 		"phase": "synchronized body state before the outgoing command; exact Jolt report application time unknown"})
 
-func _sample(dt: float) -> void:
-	_emit({"kind": "sample", "step": _step, "time_s": _step * dt,
-		"target": _state(_target), "player": _state(_player) if _player != null else null,
-		"contacts": _contact_reports()})
+func _sample(dt: float, pile_force: Vector3) -> void:
+	if not _pile.is_empty():
+		var coins: Array[Dictionary] = []
+		for body in _pile:
+			var state := _state(body)
+			state["contacts"] = _contact_reports(body)
+			coins.append(state)
+		_emit({"kind": "sample", "step": _step, "time_s": _step * dt, "coins": coins,
+			"outgoing_top_force_n": _xyz(pile_force)})
+	else:
+		_emit({"kind": "sample", "step": _step, "time_s": _step * dt,
+			"target": _state(_target), "player": _state(_player) if _player != null else null,
+			"contacts": _contact_reports(_target)})
 
-func _contact_reports() -> Variant:
-	var state := PhysicsServer3D.body_get_direct_state(_target.get_rid())
+func _contact_reports(body: RigidBody3D) -> Variant:
+	var state := PhysicsServer3D.body_get_direct_state(body.get_rid())
 	if state == null:
 		return null
 	var reports: Array[Dictionary] = []
 	for i in range(state.get_contact_count()):
-		var collider := state.get_contact_collider_object(i)
-		if collider == _floor or collider == _player:
-			reports.append({"collider": "Floor" if collider == _floor else "Player",
+		var collider := state.get_contact_collider_object(i) as Node
+		if collider != null and (collider == _floor or collider == _player or _pile.has(collider)):
+			reports.append({"collider": String(collider.name),
 				"point_reported_m": _xyz(state.get_contact_local_position(i)),
 				"normal_reported": _xyz(state.get_contact_local_normal(i)),
 				"point_velocity_reported_m_s": _xyz(state.get_contact_local_velocity_at_position(i)),
