@@ -185,6 +185,20 @@ def footprint_overlaps(state, peak):
     return peak
 
 
+def floor_footprint(x, z, half_width, half_depth):
+    x, z = abs(x), abs(z)
+    if x + RADIUS <= half_width and z + RADIUS <= half_depth:
+        return 'inside'
+    dx, dz = max(0., x - half_width), max(0., z - half_depth)
+    # Distance to the closest point of the rectangle, not overlap of the two AABBs.
+    return 'overhang' if dx * dx + dz * dz < RADIUS * RADIUS else 'outside'
+
+
+def floor_event(frame, i, hz, x, y, z, vy):
+    return {'step': frame, 'coin_index': i + 1, 'time_s': frame / hz,
+            'center_x_m': x, 'center_y_m': y, 'center_z_m': z, 'vertical_velocity_m_s': vy}
+
+
 def reconstruct(trace, settings, layout, n, hz):
     frames = round(MEASURE * hz) + 1
     frame_bytes = RECORD.size * n
@@ -192,6 +206,7 @@ def reconstruct(trace, settings, layout, n, hz):
     if trace.stat().st_size != expected:
         raise ValueError(f'{trace.name}: expected {expected} bytes')
     fw, fd, top, bottom = (settings[k] for k in ('floor_width_m', 'floor_depth_m', 'floor_top_y_m', 'floor_bottom_y_m'))
+    half_width, half_depth = fw / 2, fd / 2
     tiles = grid_centers(n) if layout == 'grid' else ()
     if layout == 'mound':
         side, layer_counts = mound_layers(n)
@@ -200,7 +215,9 @@ def reconstruct(trace, settings, layout, n, hz):
         poses = template(n, tiles)
         layer_counts = None
     peak_floor = peak_pair = final_height = tail_speed = initial_pos_err = initial_speed = 0.
-    first_slab_traversal = None
+    first_overhang = first_floor_exit = None
+    first_below_slab_off_floor = first_below_slab_over_floor = first_slab_traversal = None
+    seen_above_with_footprint = [False] * n
     contained = True
     tail_start = round((MEASURE - TAIL) * hz)
     with trace.open('rb') as stream:
@@ -218,12 +235,27 @@ def reconstruct(trace, settings, layout, n, hz):
                     tail_speed = max(tail_speed, math.hypot(vx, vy, vz))
                 if frame == frames - 1:
                     final_height = max(final_height, y + HALF_HEIGHT)
-                peak_floor = max(peak_floor, top - (y - HALF_HEIGHT))
-                if first_slab_traversal is None and y + HALF_HEIGHT < bottom:
-                    first_slab_traversal = {'step': frame, 'coin_index': i + 1, 'time_s': frame / hz,
-                                            'center_y_m': y, 'vertical_velocity_m_s': vy}
-                if abs(x) + RADIUS > fw / 2 or abs(z) + RADIUS > fd / 2:
+                footprint = floor_footprint(x, z, half_width, half_depth)
+                below_slab = y + HALF_HEIGHT < bottom
+                if footprint != 'inside':
                     frame_contained = False
+                if footprint == 'outside':
+                    seen_above_with_footprint[i] = False
+                    if first_floor_exit is None:
+                        first_floor_exit = floor_event(frame, i, hz, x, y, z, vy)
+                    if below_slab and first_below_slab_off_floor is None:
+                        first_below_slab_off_floor = floor_event(frame, i, hz, x, y, z, vy)
+                else:
+                    if footprint == 'overhang' and first_overhang is None:
+                        first_overhang = floor_event(frame, i, hz, x, y, z, vy)
+                    peak_floor = max(peak_floor, top - (y - HALF_HEIGHT))
+                    if y - HALF_HEIGHT >= top:
+                        seen_above_with_footprint[i] = True
+                    if below_slab:
+                        if first_below_slab_over_floor is None:
+                            first_below_slab_over_floor = floor_event(frame, i, hz, x, y, z, vy)
+                        if first_slab_traversal is None and seen_above_with_footprint[i]:
+                            first_slab_traversal = floor_event(frame, i, hz, x, y, z, vy)
                 if tiles:
                     gx, gz = tiles[i // 5]
                     if abs(x - gx) + RADIUS > TILE / 2 or abs(z - gz) + RADIUS > TILE / 2:
@@ -237,9 +269,23 @@ def reconstruct(trace, settings, layout, n, hz):
                 peak_pair = vertical_sweep(state, peak_pair)
     return {'peak_floor_overlap_m': peak_floor, 'peak_pair_overlap_m': peak_pair,
             'slab_traversal': first_slab_traversal is not None, 'first_slab_traversal': first_slab_traversal,
+            'first_overhang': first_overhang, 'first_floor_exit': first_floor_exit,
+            'first_below_slab_off_floor': first_below_slab_off_floor,
+            'first_below_slab_over_floor': first_below_slab_over_floor,
             'contained': contained, 'mound_initial_layer_counts': layer_counts,
             'final_height_above_floor_m': final_height, 'initial_template_error_m': initial_pos_err,
             'initial_speed_m_s': initial_speed, 'tail_max_center_speed_m_s': tail_speed}
+
+
+def geometry_gates(metrics):
+    return {'floor_overlap': metrics['peak_floor_overlap_m'] <= FLOOR_GATE,
+            'pair_overlap': metrics['peak_pair_overlap_m'] <= PAIR_GATE,
+            # Even when the entry path cannot be resolved, being below the slab while over it fails.
+            'no_slab_traversal': metrics['first_below_slab_over_floor'] is None,
+            'containment': metrics['contained'],
+            'tail_speed': metrics['tail_max_center_speed_m_s'] < SPEED_GATE,
+            'initial_pose': metrics['initial_template_error_m'] <= INITIAL_POS_GATE,
+            'initial_speed': metrics['initial_speed_m_s'] <= INITIAL_SPEED_GATE}
 
 
 def timing_summary(ticks, hz, log):
@@ -303,13 +349,7 @@ def main():
                         trace = out / f'{stem}.f32'
                         settings, _, log = execute(godot, project, out, profile, a.layout, n, hz, load, trace)
                         metrics = reconstruct(trace, settings, a.layout, n, hz)
-                        gates = {'floor_overlap': metrics['peak_floor_overlap_m'] <= FLOOR_GATE,
-                                 'pair_overlap': metrics['peak_pair_overlap_m'] <= PAIR_GATE,
-                                 'no_slab_traversal': not metrics['slab_traversal'],
-                                 'containment': metrics['contained'],
-                                 'tail_speed': metrics['tail_max_center_speed_m_s'] < SPEED_GATE,
-                                 'initial_pose': metrics['initial_template_error_m'] <= INITIAL_POS_GATE,
-                                 'initial_speed': metrics['initial_speed_m_s'] <= INITIAL_SPEED_GATE}
+                        gates = geometry_gates(metrics)
                         geometry = ('UNVERIFIED' if not gates['initial_pose'] or not gates['initial_speed']
                                     else 'PASS' if all(gates.values()) else 'FAIL')
                         artifacts = {'trace': trace.name, 'geometry_log': log}
@@ -332,12 +372,13 @@ def main():
                         if timing:
                             line += f' timing_p95={timing["p95_us"]/1000:.3f} ms {"PASS" if timing["p95_pass"] else "FAIL"}'
                         print(line, flush=True)
-    summary = {'schema_version': 1,
+    summary = {'schema_version': 2,
                'provenance': {'os': platform.system() + ' ' + platform.release(), 'cpu': cpu_report(),
                               'graphics': 'none (headless; no graphics claim)', 'python': platform.python_version()},
                'evidence': {'A': 'world centers and linear velocities as six little-endian float32 values per coin per sample',
                             'B': 'no contact estimates used', 'C': 'signed nominal geometry and nearest-rank wall-time quantiles',
                             'D': 'rigid upright cylinder nonpenetration; no solver-derived reference',
+                            'finite_floor': 'a crossing requires above-floor then below-slab samples with no sampled footprint exit in between; a below-slab sample under the floor fails even if its entry path is unknown',
                             'timing': 'consecutive uncapped headless physics-frame callbacks; no geometry recording; microseconds',
                             'sample_phase': 'before outgoing command; elapsed seconds are sample index divided by tick rate',
                             'uncertainty': 'physical and machine variability unknown; sampling may miss sub-tick peaks'},
