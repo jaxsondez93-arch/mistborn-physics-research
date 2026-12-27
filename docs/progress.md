@@ -24,3 +24,25 @@ The proposed milestone budget is moving, awake piles at 120 Hz, p99 strictly und
 **Next smallest task:** Capture the first matched 16-coin headless case with the game's explicitly defined Allomancy enabled, using the gravity-only 16-coin controls and keeping actuator, masses, setup, and criteria fixed. Keep the synthetic 800 N lab load separate from the game rule.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: native sixteen-coin Push comparison
+
+**Task and failure criterion:** Compare three Push-off and three Push-on runs of the same upright two-layer, 16-coin mound in the game's contained benchmark at 120 Hz. Mismatched initial samples/settings, a missing or out-of-window authored Push, nonfinite state, or failure of the existing native or stricter research geometry gates invalidate the corresponding result. The native game project came from `ca78e9ca5bda004ecfa29e141d91a873a46d2a71`, staged with `git archive`; the dirty game worktree was not touched.
+
+**Files changed:** `tools/native_pile_probe.gd` records the native fixture's world states and authored forces; `tools/run_native_pile.py` pairs the trials and keeps their raw results; `tools/run_capacity.py` reuses footprint reconstruction for the native four-second window without changing its lab defaults. [Native results](../results/native-pile-16.json) and this log preserve the observed outcomes.
+
+**Commands and observed results:**
+
+- `godot --headless --path "$GAME" --editor --import`, then `godot --headless --path "$GAME" --script "$LAB/tools/native_pile_probe.gd" --check-only`: pinned game imported and the observer compiled.
+- `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --out "$OUT/matched-corrected"`: all three off and all three on passed the native and 5 mm research gates. No sampled floor exit or slab crossing. Every off trial recorded zero authored force; every on trial recorded 90 active Push ticks in the native 0.75 s burn window. Worst Push-on nominal floor overlap was about 0.021 mm. Peak observed world coin speed was 9.66 m/s; the 8 m/s limiter is relative along each link, not a world-speed limit.
+- `PYTHONPATH=tools python3 -B -m unittest discover -s tests -p test_capacity_floor.py -v`: four passed after the observer correction. Verified SHA-256 for 26 preserved trace and summary files in `coin-native-16.8EbtqS`.
+
+**Retained unsuccessful attempt:** The first `--out "$OUT/matched"` batch recorded the first state one gravity tick late (about 0.681 mm below the template and 0.08175 m/s downward), so all six strict initial checks failed. Those traces remain separate and are not counted as passes. Staging and capturing in the same `physics_frame` callback restored the pre-command rest sample. The gate values and game code were not changed.
+
+**Benchmark record:** Fedora 45, Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d, engine-reported debug build, headless, Jolt, 16 awake coins and one awake player. Actual command was native `--benchmark --setup=stress-contained --contained-coins=16 --hz=120 --speed-limit=8`; native cap setting 1200 N, solver positions/velocities 2/10, penetration slop 20 mm, speculative distance 20 mm, CCD on for coins with max penetration fraction 0.25. Each trial recorded 481 samples over 480 consecutive fixed intervals (4 s), with no missing samples in the observed clock. Instrumented callback wall time: off medians 0.401–0.441 ms and p99 1.179–1.386 ms; on medians 0.345–0.356 ms and p99 1.329–1.530 ms. Those intervals include the observer, are not solver-only, and were not measured on Hal.
+
+**Still unknown:** Behavior beyond the sampled interval or with more coins; live sandbox PGS behavior (this was the committed native **benchmark** Push path); Hal's moving, three-run p99 limits and real-time clock integrity in headless and rendered modes.
+
+**Next smallest task:** Stage a matched 32-coin native fixture through the existing group setup, without changing the native controller or the game's 16-coin CLI cap, then replay off/on under the same criteria.
+
+STATUS: CONTINUE

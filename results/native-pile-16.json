@@ -1,0 +1,431 @@
+{
+  "environment": {
+    "awake_coin_count": 16,
+    "awake_player_count": 1,
+    "debug_build": true,
+    "engine_binary": "4.8.stable.official.6b1d9928d",
+    "hardware": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+    "headless": true,
+    "os": "Fedora Linux 45 (Workstation Edition)"
+  },
+  "evidence_classes": {
+    "A": "synchronized positions and velocities, authored force vectors, engine frame counters, fixed step durations and callback wall timestamps",
+    "B": "native solver contact estimates not used as ground truth and not in this public summary",
+    "C": "nominal overlaps and slab events, peak measured speed and authored-force magnitudes, nearest-rank p99 and median",
+    "D": "declared upright geometry, four-second interval and native 0.75-second burn; no momentum or energy closure inferred",
+    "uncertainty": "unknown physical accuracy and sub-tick motion"
+  },
+  "game_commit": "ca78e9ca5bda004ecfa29e141d91a873a46d2a71",
+  "game_file_sha256": {
+    "allomancy/push.gd": "9332dc8f328ba815bbba691240ec8793f290b7e1f4810af1777a7db0c49e64db",
+    "levels/fixed_anchor.gd": "42fcd3ee1120ae97073f5558f1b74c752d43c3f575319b61fd704a85a7c8e6d6",
+    "levels/fixed_anchor.tscn": "0c796443a17b5dda5ccc413e8bbf62772e7105d9a295b2ca486af3af2f6fff88",
+    "levels/group_trial.gd": "51da6a9b438b057a341fdb9aa57a53844db8b2960f2bad134a491e1417744299",
+    "project.godot": "bee18ce92868dd7d07f5b7dd6b54ed57e6d10ba05e5a6c28c164828db72f7541"
+  },
+  "protocol": {
+    "clock": "fixed-rate native physics callback sequence; wall samples include the observer and are not real-time or Hal capacity evidence",
+    "command_line": "--headless --fixed-fps 120 -- --benchmark --setup=stress-contained --contained-coins=16 --hz=120 --speed-limit=8",
+    "native_report_gate_preserved": true,
+    "repetitions_per_arm": 3,
+    "setup": "same native contained stress room, same sixteen-coin upright mound, player at native pile offset; Push enable is the only change between arms",
+    "strict_research_floor_gate_m": 0.005,
+    "strict_research_pair_gate_m": 0.005
+  },
+  "research_tool_sha256": {
+    "tools/native_pile_probe.gd": "707bfca57cffc503bacd290ec65396f6f3fdd803521a9fa54032f24a0e60c4a7",
+    "tools/run_capacity.py": "3435f7cf29047f942d752998aa95eb2579717e31df9d1b6a281b81428051112e",
+    "tools/run_native_pile.py": "eb5e4412a8b793ffd1e125b54c87402e3d96aca636f9737ee4d6b5d475d932c6"
+  },
+  "retained_initialization_attempt": {
+    "interpretation": "unverified setup: the first sample was one gravity step after release; retained rather than changing initial pose or velocity gates",
+    "runs": [
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "off-1"
+      },
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "off-2"
+      },
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "off-3"
+      },
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "on-1"
+      },
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "on-2"
+      },
+      {
+        "failed_gates": [
+          "initial_pose",
+          "initial_speed"
+        ],
+        "initial_error_m": 0.0006812517047024429,
+        "initial_speed_m_s": 0.08175000548362732,
+        "native_pass": true,
+        "trial": "on-3"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 413.0,
+        "instrumented_wall_p99_us": 1179,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999999552965164,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 8.940696717696373e-09,
+        "peak_pair_overlap_m": 1.1175870923141318e-09,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 6.824040782106612e-10
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.158250331878662,
+      "push_mode": "off",
+      "trial": "off-1",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 401.0,
+        "instrumented_wall_p99_us": 1357,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999999552965164,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 8.940696717696373e-09,
+        "peak_pair_overlap_m": 1.1175870923141318e-09,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 6.824040782106612e-10
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.158250331878662,
+      "push_mode": "off",
+      "trial": "off-2",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 0,
+        "peak_authored_coin_force_n": 0.0
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 441.0,
+        "instrumented_wall_p99_us": 1386,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999999552965164,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 8.940696717696373e-09,
+        "peak_pair_overlap_m": 1.1175870923141318e-09,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 6.824040782106612e-10
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 0.158250331878662,
+      "push_mode": "off",
+      "trial": "off-3",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 21.099405403876943
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 344.5,
+        "instrumented_wall_p99_us": 1329,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999998807907104,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 1.307539641857286e-05,
+        "peak_pair_overlap_m": 0.0003468368202447919,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 4.198017489187578e-09
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.54744911193848,
+      "push_mode": "on",
+      "trial": "on-1",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 21.107253727352937
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 354.5,
+        "instrumented_wall_p99_us": 1457,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999997317790985,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 7.390603423119979e-06,
+        "peak_pair_overlap_m": 0.0003533653914928464,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 1.4509409518987023e-11
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.53971385955811,
+      "push_mode": "on",
+      "trial": "on-2",
+      "verdict": "PASS"
+    },
+    {
+      "actuation": {
+        "nonzero_ticks": 90,
+        "peak_authored_coin_force_n": 21.102168401824
+      },
+      "clock": {
+        "dt_max_s": 0.00833333333333333,
+        "dt_min_s": 0.00833333333333333,
+        "instrumented_wall_median_us": 355.5,
+        "instrumented_wall_p99_us": 1530,
+        "physics_steps": 480,
+        "sample_frames": 481,
+        "simulated_s": 4.0
+      },
+      "gates": {
+        "containment": true,
+        "floor_overlap": true,
+        "initial_pose": true,
+        "initial_speed": true,
+        "no_slab_traversal": true,
+        "pair_overlap": true,
+        "tail_speed": true
+      },
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.09999996572732925,
+        "first_below_slab_off_floor": null,
+        "first_below_slab_over_floor": null,
+        "first_floor_exit": null,
+        "first_overhang": null,
+        "first_slab_traversal": null,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3277420348087616e-08,
+        "mound_initial_layer_counts": [
+          10,
+          6
+        ],
+        "peak_floor_overlap_m": 2.1436810493470626e-05,
+        "peak_pair_overlap_m": 0.000344087556004527,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 5.353332585536443e-12
+      },
+      "native_pass": true,
+      "peak_world_coin_speed_m_s": 9.66393566131592,
+      "push_mode": "on",
+      "trial": "on-3",
+      "verdict": "PASS"
+    }
+  ],
+  "schema_version": 1,
+  "settings": {
+    "burn_s": 0.75,
+    "ccd_max_penetration_fraction": 0.25,
+    "coin_ccd": true,
+    "coin_height_m": 0.0500000007450581,
+    "coin_mass_kg": 0.00499999988824129,
+    "coin_radius_m": 0.159999996423721,
+    "coin_sleep_enabled": false,
+    "coins": 16,
+    "debug_build": true,
+    "duration_s": 4.0,
+    "engine": "4.8-stable (official)",
+    "floor_bottom_y_m": -0.300000011920929,
+    "floor_depth_m": 40.0,
+    "floor_top_y_m": 0.0,
+    "floor_width_m": 40.0,
+    "gravity_m_s2": 9.81,
+    "hz": 120,
+    "max_linear_velocity_m_s": 500.0,
+    "penetration_slop_m": 0.0199999995529652,
+    "phase": "world state before the outgoing command; per-coin authored forces belong to the preceding interval",
+    "physics_engine": "Jolt Physics",
+    "player_initial_center_m": [
+      0.0,
+      1.0,
+      -0.800000011920929
+    ],
+    "player_mass_kg": 70.0,
+    "position_steps": 2,
+    "run_cap_n": 1200.0,
+    "run_limit_m_s": 8.0,
+    "speculative_contact_distance_m": 0.0199999995529652,
+    "tail_s": 0.4,
+    "velocity_steps": 10
+  }
+}

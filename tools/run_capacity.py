@@ -199,8 +199,8 @@ def floor_event(frame, i, hz, x, y, z, vy):
             'center_x_m': x, 'center_y_m': y, 'center_z_m': z, 'vertical_velocity_m_s': vy}
 
 
-def reconstruct(trace, settings, layout, n, hz):
-    frames = round(MEASURE * hz) + 1
+def reconstruct(trace, settings, layout, n, hz, *, duration_s=MEASURE, tail_s=TAIL):
+    frames = round(duration_s * hz) + 1
     frame_bytes = RECORD.size * n
     expected = frames * frame_bytes
     if trace.stat().st_size != expected:
@@ -219,7 +219,7 @@ def reconstruct(trace, settings, layout, n, hz):
     first_below_slab_off_floor = first_below_slab_over_floor = first_slab_traversal = None
     seen_above_with_footprint = [False] * n
     contained = True
-    tail_start = round((MEASURE - TAIL) * hz)
+    tail_start = round((duration_s - tail_s) * hz)
     with trace.open('rb') as stream:
         for frame in range(frames):
             state = list(RECORD.iter_unpack(stream.read(frame_bytes)))
