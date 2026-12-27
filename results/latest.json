@@ -1,0 +1,792 @@
+{
+  "cases": [
+    {
+      "case": "pair_central",
+      "classification": {
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "reconstruction": "linear/angular momentum and kinetic energy from sampled poses, velocities and angular velocities",
+        "reference_assumptions": "declared impulses, frozen initial geometry, uniform solid spheres; no fit to simulation output",
+        "state_source": "direct samples; step 0 baseline, endpoint at 0.2 s",
+        "system_boundary": "both free spheres; no external forces or contacts",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "angular_vs_geometry": true,
+        "energy": true,
+        "player_kick": true,
+        "target_kick": true,
+        "total_linear_momentum": true
+      },
+      "hz": 120,
+      "measured": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_kick_ns": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "target_kick_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_delta_momentum_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "note": "The raised geometry applies a nonzero angular impulse to the two-body boundary. This is an authored couple, not an unidentified solver residual.",
+      "reference": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_impulse_ns": [
+          -0.2,
+          -0.0,
+          -0.0
+        ],
+        "target_impulse_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_linear_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "two_body_angular_closure": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "case": "pair_raised",
+      "classification": {
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "reconstruction": "linear/angular momentum and kinetic energy from sampled poses, velocities and angular velocities",
+        "reference_assumptions": "declared impulses, frozen initial geometry, uniform solid spheres; no fit to simulation output",
+        "state_source": "direct samples; step 0 baseline, endpoint at 0.2 s",
+        "system_boundary": "both free spheres; no external forces or contacts",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "angular_vs_geometry": true,
+        "energy": true,
+        "player_kick": true,
+        "target_kick": true,
+        "total_linear_momentum": true
+      },
+      "hz": 120,
+      "measured": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          -0.09
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_kick_ns": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "target_kick_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_delta_momentum_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "note": "The raised geometry applies a nonzero angular impulse to the two-body boundary. This is an authored couple, not an unidentified solver residual.",
+      "reference": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          -0.09
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_impulse_ns": [
+          -0.2,
+          -0.0,
+          -0.0
+        ],
+        "target_impulse_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_linear_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "two_body_angular_closure": "FAIL",
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_control",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "displacement": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_stick",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "displacement": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_slide",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.00125,
+        "velocity_difference_m_s": 4e-07
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "endpoint_displacement": true,
+        "endpoint_velocity": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.5999996,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.0625,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0625,
+        "max_tangent_speed_m_s": 0.5999996,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_lift",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0020834,
+        "velocity_difference_m_s": 5e-07
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "separated_endpoint": true,
+        "upward_velocity": true,
+        "vertical_displacement": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.1041667,
+        "end_velocity_m_s": [
+          0.0,
+          1.0000001,
+          0.0
+        ],
+        "endpoint_contact_report_count": 0,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.1041667,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "pair_central",
+      "classification": {
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "reconstruction": "linear/angular momentum and kinetic energy from sampled poses, velocities and angular velocities",
+        "reference_assumptions": "declared impulses, frozen initial geometry, uniform solid spheres; no fit to simulation output",
+        "state_source": "direct samples; step 0 baseline, endpoint at 0.2 s",
+        "system_boundary": "both free spheres; no external forces or contacts",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "angular_vs_geometry": true,
+        "energy": true,
+        "player_kick": true,
+        "target_kick": true,
+        "total_linear_momentum": true
+      },
+      "hz": 240,
+      "measured": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_kick_ns": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "target_kick_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_delta_momentum_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "note": "The raised geometry applies a nonzero angular impulse to the two-body boundary. This is an authored couple, not an unidentified solver residual.",
+      "reference": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_impulse_ns": [
+          -0.2,
+          -0.0,
+          -0.0
+        ],
+        "target_impulse_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_linear_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "two_body_angular_closure": "PASS",
+      "verdict": "PASS"
+    },
+    {
+      "case": "pair_raised",
+      "classification": {
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "reconstruction": "linear/angular momentum and kinetic energy from sampled poses, velocities and angular velocities",
+        "reference_assumptions": "declared impulses, frozen initial geometry, uniform solid spheres; no fit to simulation output",
+        "state_source": "direct samples; step 0 baseline, endpoint at 0.2 s",
+        "system_boundary": "both free spheres; no external forces or contacts",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "angular_vs_geometry": true,
+        "energy": true,
+        "player_kick": true,
+        "target_kick": true,
+        "total_linear_momentum": true
+      },
+      "hz": 240,
+      "measured": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          -0.09
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_kick_ns": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "target_kick_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_delta_momentum_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "note": "The raised geometry applies a nonzero angular impulse to the two-body boundary. This is an authored couple, not an unidentified solver residual.",
+      "reference": {
+        "delta_angular_momentum_ns_m": [
+          0.0,
+          0.0,
+          -0.09
+        ],
+        "delta_kinetic_energy_j": 0.03,
+        "player_impulse_ns": [
+          -0.2,
+          -0.0,
+          -0.0
+        ],
+        "target_impulse_ns": [
+          0.2,
+          0.0,
+          0.0
+        ],
+        "total_linear_impulse_ns": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "two_body_angular_closure": "FAIL",
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_control",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "displacement": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_stick",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "displacement": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_slide",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.00125,
+        "velocity_difference_m_s": 4e-07
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "endpoint_displacement": true,
+        "endpoint_velocity": true,
+        "slip_speed": true,
+        "supported": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.0,
+        "end_velocity_m_s": [
+          0.6,
+          0.0,
+          0.0
+        ],
+        "endpoint_contact_report_count": 4,
+        "endpoint_dx_m": 0.06125,
+        "endpoint_dy_m": 0.0,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.06125,
+        "max_tangent_speed_m_s": 0.6,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "floor_lift",
+      "classification": {
+        "contacts": "B solver estimates",
+        "reconstructions": "C",
+        "reference": "D",
+        "states": "A"
+      },
+      "cross_rate_endpoint": {
+        "pass": true,
+        "position_difference_m": 0.0020834,
+        "velocity_difference_m_s": 5e-07
+      },
+      "cross_rate_initial_conditions": {
+        "pass": true,
+        "position_difference_m": 0.0,
+        "velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "reconstruction": "COM displacement and velocity; rotation locked, so tangent speed equals horizontal COM speed",
+        "reference_assumptions": "stipulated Coulomb coefficient 0.5, g=9.81 m/s^2, prescribed applied forces",
+        "state_source": "direct sampled state; contact array is engine-reported solver estimate, not closure proof",
+        "system_boundary": "1 kg cube and world floor; interval 0.2 s after 0.1 s settling",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "separated_endpoint": true,
+        "upward_velocity": true,
+        "vertical_displacement": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_report": true,
+        "end_gap_m": 0.1020833,
+        "end_velocity_m_s": [
+          0.0,
+          0.9999996,
+          0.0
+        ],
+        "endpoint_contact_report_count": 0,
+        "endpoint_dx_m": 0.0,
+        "endpoint_dy_m": 0.1020833,
+        "initial_gap_m": 0.0,
+        "initial_speed_m_s": 0.0,
+        "max_tangent_displacement_m": 0.0,
+        "max_tangent_speed_m_s": 0.0,
+        "min_gap_m": 0.0
+      },
+      "reference": {
+        "friction_coefficient": 0.5,
+        "gravity_m_s2": 9.81,
+        "lift_ay_m_s2": 5.0,
+        "lift_dy_m": 0.1,
+        "lift_vy_m_s": 1.0,
+        "slide_ax_m_s2": 3.0,
+        "slide_dx_m": 0.06,
+        "slide_vx_m_s": 0.6,
+        "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "engines": {
+    "120": "4.8-stable (official)",
+    "240": "4.8-stable (official)"
+  },
+  "measure_s": 0.2,
+  "rates_hz": [
+    120,
+    240
+  ],
+  "schema_version": 1
+}
