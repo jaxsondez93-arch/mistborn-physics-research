@@ -1,0 +1,3280 @@
+{
+  "cases": [
+    {
+      "batch": "grid-120-refine",
+      "coins": 800,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 9748,
+        "p95_pass": true,
+        "p95_us": 8027,
+        "p99_us": 9362,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-refine",
+      "coins": 960,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 11667,
+        "p95_pass": false,
+        "p95_us": 9498,
+        "p99_us": 10355,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-120-refine",
+      "coins": 1120,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 8.9e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 13676,
+        "p95_pass": false,
+        "p95_us": 10951,
+        "p99_us": 11866,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-120-repeat-1",
+      "coins": 640,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 8036,
+        "p95_pass": true,
+        "p95_us": 6530,
+        "p99_us": 7589,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-repeat-1",
+      "coins": 720,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 8621,
+        "p95_pass": true,
+        "p95_us": 6956,
+        "p99_us": 8156,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-repeat-1",
+      "coins": 800,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 8442,
+        "p95_pass": true,
+        "p95_us": 7674,
+        "p99_us": 8345,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-repeat-1",
+      "coins": 960,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 11565,
+        "p95_pass": false,
+        "p95_us": 9206,
+        "p99_us": 10238,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-120-repeat-2",
+      "coins": 640,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 7305,
+        "p95_pass": true,
+        "p95_us": 6715,
+        "p99_us": 7159,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-repeat-2",
+      "coins": 720,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 7974,
+        "p95_pass": true,
+        "p95_us": 7115,
+        "p99_us": 7928,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-120-repeat-2",
+      "coins": 800,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 10029,
+        "p95_pass": false,
+        "p95_us": 8361,
+        "p99_us": 9530,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-120-repeat-2",
+      "coins": 960,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 10695,
+        "p95_pass": false,
+        "p95_us": 9880,
+        "p99_us": 10694,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-refine",
+      "coins": 400,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 6022,
+        "p95_pass": false,
+        "p95_us": 4560,
+        "p99_us": 5438,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-refine",
+      "coins": 480,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 6757,
+        "p95_pass": false,
+        "p95_us": 5345,
+        "p99_us": 6413,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-refine",
+      "coins": 560,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 7763,
+        "p95_pass": false,
+        "p95_us": 6698,
+        "p99_us": 7468,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-repeat-1",
+      "coins": 320,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5205,
+        "p95_pass": true,
+        "p95_us": 3766,
+        "p99_us": 4595,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-240-repeat-1",
+      "coins": 360,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5651,
+        "p95_pass": false,
+        "p95_us": 4369,
+        "p99_us": 5374,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-repeat-1",
+      "coins": 400,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5964,
+        "p95_pass": false,
+        "p95_us": 4840,
+        "p99_us": 5448,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-240-repeat-2",
+      "coins": 320,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5718,
+        "p95_pass": true,
+        "p95_us": 3840,
+        "p99_us": 4489,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-240-repeat-2",
+      "coins": 360,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5199,
+        "p95_pass": true,
+        "p95_us": 4086,
+        "p99_us": 4476,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-240-repeat-2",
+      "coins": 400,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 6609,
+        "p95_pass": false,
+        "p95_us": 4864,
+        "p99_us": 5790,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999895,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 3.04e-06,
+        "peak_pair_overlap_m": 4.65e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 843,
+        "p95_pass": true,
+        "p95_us": 330,
+        "p99_us": 429,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999977,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 8.8e-07,
+        "peak_pair_overlap_m": 1.31e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 804,
+        "p95_pass": true,
+        "p95_us": 323,
+        "p99_us": 655,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 20,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999895,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 5e-08,
+        "peak_floor_overlap_m": 3.6e-06,
+        "peak_pair_overlap_m": 4.65e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 928,
+        "p95_pass": true,
+        "p95_us": 562,
+        "p99_us": 917,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 20,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999977,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 5e-08,
+        "peak_floor_overlap_m": 9.9e-07,
+        "peak_pair_overlap_m": 1.31e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 1245,
+        "p95_pass": true,
+        "p95_us": 553,
+        "p99_us": 835,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 80,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 1912,
+        "p95_pass": true,
+        "p95_us": 1214,
+        "p99_us": 1803,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 80,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 3071,
+        "p95_pass": true,
+        "p95_us": 1270,
+        "p99_us": 1594,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 320,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 5031,
+        "p95_pass": true,
+        "p95_us": 3813,
+        "p99_us": 5015,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 320,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 5551,
+        "p95_pass": true,
+        "p95_us": 3620,
+        "p99_us": 4677,
+        "samples_us": 360
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 640,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 9737,
+        "p95_pass": true,
+        "p95_us": 6969,
+        "p99_us": 7714,
+        "samples_us": 180
+      },
+      "verdict": "PASS"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 640,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3.8e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 8121,
+        "p95_pass": false,
+        "p95_us": 6798,
+        "p99_us": 7723,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 1280,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.6e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 14544,
+        "p95_pass": false,
+        "p95_us": 11819,
+        "p99_us": 13962,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 1280,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.6e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 12701,
+        "p95_pass": false,
+        "p95_us": 11493,
+        "p99_us": 11956,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 2560,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 8.9e-07,
+        "peak_floor_overlap_m": 6.7e-06,
+        "peak_pair_overlap_m": 7.54e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 8333.333333333334,
+        "max_us": 32566,
+        "p95_pass": false,
+        "p95_us": 22666,
+        "p99_us": 25767,
+        "samples_us": 180
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "grid-main",
+      "coins": 2560,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 8.9e-07,
+        "peak_floor_overlap_m": 1.84e-06,
+        "peak_pair_overlap_m": 2.07e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "timing": {
+        "budget_us": 4166.666666666667,
+        "max_us": 27660,
+        "p95_pass": false,
+        "p95_us": 22745,
+        "p99_us": 26234,
+        "samples_us": 360
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 25,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.13361552,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00117643,
+        "peak_pair_overlap_m": 0.00524241,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.01243078
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 26,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.17973759,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00140756,
+        "peak_pair_overlap_m": 0.00618835,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.01884611
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 27,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.22635868,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00147758,
+        "peak_pair_overlap_m": 0.00653571,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.03065085
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 25,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.12550392,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00177422,
+        "peak_pair_overlap_m": 0.00407468,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.01273295
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 26,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.17113259,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00188893,
+        "peak_pair_overlap_m": 0.00515318,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0208157
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-boundary",
+      "coins": 27,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.2175621,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00211453,
+        "peak_pair_overlap_m": 0.00529169,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.02065873
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 20,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.89118626,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00089281,
+        "peak_pair_overlap_m": 0.00381756,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.00098686
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 24,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.08471456,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 6e-08,
+        "peak_floor_overlap_m": 0.00111282,
+        "peak_pair_overlap_m": 0.00492087,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.00772015
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 28,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.26682165,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.00153844,
+        "peak_pair_overlap_m": 0.00687094,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0229552
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 20,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.88378658,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00137872,
+        "peak_pair_overlap_m": 0.00249464,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.00096272
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 24,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.07549551,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 6e-08,
+        "peak_floor_overlap_m": 0.00156756,
+        "peak_pair_overlap_m": 0.00352522,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.00830845
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-120-refine",
+      "coins": 28,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.26395669,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 9e-08,
+        "peak_floor_overlap_m": 0.002131,
+        "peak_pair_overlap_m": 0.00542264,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.03128406
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 50,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.37718406,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.00080736,
+        "peak_pair_overlap_m": 0.00378117,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.11339104
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 52,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.47559252,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.00082619,
+        "peak_pair_overlap_m": 0.00389219,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.12753449
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 54,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.58082595,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.00089192,
+        "peak_pair_overlap_m": 0.00418626,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.16667898
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 50,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.36545696,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.00126943,
+        "peak_pair_overlap_m": 0.00221031,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.09253094
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 52,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.46178999,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.00136047,
+        "peak_pair_overlap_m": 0.00247062,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.09211341
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-boundary",
+      "coins": 54,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.56247344,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.4e-07,
+        "peak_floor_overlap_m": 0.0013309,
+        "peak_pair_overlap_m": 0.00237252,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.14082028
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 40,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.88926473,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.1e-07,
+        "peak_floor_overlap_m": 0.00061595,
+        "peak_pair_overlap_m": 0.00288432,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.04454903
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 48,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.28505769,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3e-07,
+        "peak_floor_overlap_m": 0.00076581,
+        "peak_pair_overlap_m": 0.00357986,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.11809736
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 56,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.68176022,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.5e-07,
+        "peak_floor_overlap_m": 0.00092701,
+        "peak_pair_overlap_m": 0.00437591,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.18616366
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 40,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.88080945,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.1e-07,
+        "peak_floor_overlap_m": 0.00118028,
+        "peak_pair_overlap_m": 0.001704,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.02449034
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 48,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.27238264,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.3e-07,
+        "peak_floor_overlap_m": 0.00125507,
+        "peak_pair_overlap_m": 0.00205919,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.07567324
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-240-refine",
+      "coins": 56,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.66790929,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.5e-07,
+        "peak_floor_overlap_m": 0.00139968,
+        "peak_pair_overlap_m": 0.00262705,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.15661167
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 6,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 9.3782238,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02267406,
+        "peak_pair_overlap_m": 0.03478603,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 5.18828487
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 6,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 23.90404358,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02130158,
+        "peak_pair_overlap_m": 0.02549988,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 18.9980278
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 7,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 23.339394,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02710094,
+        "peak_pair_overlap_m": 0.04311988,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 18.47496796
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 7,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 50.11214294,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02418068,
+        "peak_pair_overlap_m": 0.04311822,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 43.93405151
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 6,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 19.63096466,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.01163961,
+        "peak_pair_overlap_m": 0.04030129,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 14.87163925
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 6,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 26.49374428,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00983966,
+        "peak_pair_overlap_m": 0.0306569,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 21.3871994
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 7,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 15.12698212,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.0164107,
+        "peak_pair_overlap_m": 0.04651905,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 10.61299203
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-load-refine",
+      "coins": 7,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 46.68001022,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.01522228,
+        "peak_pair_overlap_m": 0.04656606,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 40.63305283
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999895,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 3.04e-06,
+        "peak_pair_overlap_m": 4.65e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999527,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00587166,
+        "peak_pair_overlap_m": 0.00880771,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999977,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 8.8e-07,
+        "peak_pair_overlap_m": 1.31e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.1499986,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00293613,
+        "peak_pair_overlap_m": 0.00440402,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.2997725,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00018716,
+        "peak_pair_overlap_m": 0.0005778,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 16.27087822,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02796388,
+        "peak_pair_overlap_m": 0.04580765,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 11.72903156
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.2998996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 3.424e-05,
+        "peak_pair_overlap_m": 0.00010325,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 27.6716732,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.0272488,
+        "peak_pair_overlap_m": 0.04580435,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 22.53832245
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.69509258,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00069807,
+        "peak_pair_overlap_m": 0.00287029,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 6.55e-06
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 18.59290733,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.02980484,
+        "peak_pair_overlap_m": 0.04955118,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 13.44564056
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.69894096,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00019311,
+        "peak_pair_overlap_m": 0.00079531,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2e-08
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 47.93445435,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.03366822,
+        "peak_pair_overlap_m": 0.04998496,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 41.75078201
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.44838443,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.00164532,
+        "peak_pair_overlap_m": 0.00780814,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.066206
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 18.91422501,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.05652792,
+        "peak_pair_overlap_m": 0.04989784,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 13.91805458
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.49354293,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.00051317,
+        "peak_pair_overlap_m": 0.00230763,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.008599
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 47.68596115,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.05485439,
+        "peak_pair_overlap_m": 0.04996212,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 41.42077637
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.4460124,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.02069687,
+        "peak_pair_overlap_m": 0.02693521,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.33823594
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 16.5440506,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.07313147,
+        "peak_pair_overlap_m": 0.04999946,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 11.61622467
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 3.05258312,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.00098961,
+        "peak_pair_overlap_m": 0.00545053,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.22767717
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 39.3473877,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.06823959,
+        "peak_pair_overlap_m": 0.04999439,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 33.3040047
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 3.85466781,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.02456238,
+        "peak_pair_overlap_m": 0.04007781,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.45369446
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 7.39891758,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.10609976,
+        "peak_pair_overlap_m": 0.04999881,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2.7430355
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 6.18624821,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.00191903,
+        "peak_pair_overlap_m": 0.01303457,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 1.08989429
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 18.91441574,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.08946361,
+        "peak_pair_overlap_m": 0.04999839,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 13.81230736
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 4.95019903,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.03405761,
+        "peak_pair_overlap_m": 0.04998391,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 8.8319149
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 4.01419129,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.11292324,
+        "peak_pair_overlap_m": 0.04999978,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 3.36165941
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 10.70051136,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.02161154,
+        "peak_pair_overlap_m": 0.02848794,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 3.71216869
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 12.01922073,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.10232816,
+        "peak_pair_overlap_m": 0.05,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 6.34096767
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "default",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999895,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 3.04e-06,
+        "peak_pair_overlap_m": 4.65e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14899948,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00223333,
+        "peak_pair_overlap_m": 0.00339937,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14999977,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 8.8e-07,
+        "peak_pair_overlap_m": 1.31e-06,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 5,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.14899951,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.001207,
+        "peak_pair_overlap_m": 0.0017109,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.2997725,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.00018716,
+        "peak_pair_overlap_m": 0.0005778,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 22.96999779,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.02183224,
+        "peak_pair_overlap_m": 0.04932449,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 18.0558033
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.2998996,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 3.424e-05,
+        "peak_pair_overlap_m": 0.00010325,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.0
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 8,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 75.66081848,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-08,
+        "peak_floor_overlap_m": 0.01717149,
+        "peak_pair_overlap_m": 0.04810434,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 68.15710449
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.69117298,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00108585,
+        "peak_pair_overlap_m": 0.00162033,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 7.09e-06
+      },
+      "geometry_verdict": "PASS",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 41.22796097,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.05018136,
+        "peak_pair_overlap_m": 0.04982589,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 35.30575562
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 0.69894096,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.00019311,
+        "peak_pair_overlap_m": 0.00079531,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 2e-08
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 16,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 52.77699127,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 3e-08,
+        "peak_floor_overlap_m": 0.04587412,
+        "peak_pair_overlap_m": 0.04992016,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 46.2566185
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "pair_overlap"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.44776525,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.00233144,
+        "peak_pair_overlap_m": 0.00995405,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.08113624
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 35.33390274,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.07321543,
+        "peak_pair_overlap_m": 0.04999371,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 29.57694626
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 1.48872235,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.00062268,
+        "peak_pair_overlap_m": 0.00117193,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.01094527
+      },
+      "geometry_verdict": "PASS",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "PASS"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 32,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 43.03677216,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1e-07,
+        "peak_floor_overlap_m": 0.07333516,
+        "peak_pair_overlap_m": 0.04987336,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 36.90189743
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.50255194,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.00832811,
+        "peak_pair_overlap_m": 0.03140174,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.40877217
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 19.11697617,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.0916903,
+        "peak_pair_overlap_m": 0.04998456,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 13.88492522
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 3.04415646,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.00150982,
+        "peak_pair_overlap_m": 0.00313609,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.248852
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 64,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 28.78936806,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 1.6e-07,
+        "peak_floor_overlap_m": 0.11203784,
+        "peak_pair_overlap_m": 0.04999626,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 23.19919777
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 2.76064148,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.04616361,
+        "peak_pair_overlap_m": 0.04999881,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 1.54922092
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 27.21837273,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.14110674,
+        "peak_pair_overlap_m": 0.04999941,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 21.63486862
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 6.10506191,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.0032868,
+        "peak_pair_overlap_m": 0.01340442,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 0.92434531
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 128,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 21.37748756,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 4.2e-07,
+        "peak_floor_overlap_m": 0.1197735,
+        "peak_pair_overlap_m": 0.04999855,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 15.98337841
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 4.03141632,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.10448407,
+        "peak_pair_overlap_m": 0.04999997,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 9.70277977
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "no_slab_traversal",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 12.35796394,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 5.81982508,
+        "peak_pair_overlap_m": 0.04999949,
+        "slab_traversal": true,
+        "tail_max_center_speed_m_s": 10.36863156
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 120,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 10.26651611,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 0.0143774,
+        "peak_pair_overlap_m": 0.04948202,
+        "slab_traversal": false,
+        "tail_max_center_speed_m_s": 1.22951996
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "gravity",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    },
+    {
+      "batch": "stack-main",
+      "coins": 256,
+      "failed_geometry_gates": [
+        "floor_overlap",
+        "no_slab_traversal",
+        "pair_overlap",
+        "tail_speed"
+      ],
+      "geometry": {
+        "contained": true,
+        "final_height_above_floor_m": 12.70592442,
+        "initial_speed_m_s": 0.0,
+        "initial_template_error_m": 7.6e-07,
+        "peak_floor_overlap_m": 7.4405407,
+        "peak_pair_overlap_m": 0.04999994,
+        "slab_traversal": true,
+        "tail_max_center_speed_m_s": 11.85582161
+      },
+      "geometry_verdict": "FAIL",
+      "hz": 240,
+      "layout": "stack",
+      "load": "top",
+      "profile": "slop-1mm",
+      "verdict": "FAIL"
+    }
+  ],
+  "environment": {
+    "cpu": "Intel Core i3-6100U @ 2.30 GHz",
+    "engine": "Godot 4.8.stable official.6b1d9928d (Jolt)",
+    "logical_cpus_available": 4,
+    "platform": "Ubuntu 24.04.5 LTS, x86-64",
+    "rendered_game_performance_measured": false
+  },
+  "fixture_sha256": {
+    "lab.gd": "bd4a54096bd6e0fb03093cf6d4b399efda2f4334cdcf715fc9acb8c12d17774d",
+    "lab.tscn": "00c5d86f4ed53d050e62a707cd9551bcbdc7f980c4fcce0e732e46ac801abc51",
+    "project.godot": "59c3e5eb74e70598204497337ffed53b6e50ce057409da308bf3cd92f9334440",
+    "tools/coin_capacity.gd": "7e8be8ba5233b3df49894c9afc082b2d8e3e918d75074e831c5c1d730659d066",
+    "tools/run_capacity.py": "383c8c59fd8cc21e486163da54553c697ef04c9abf6b81cedf03709ba6584ad1",
+    "tools/run_experiments.py": "d1760a1d796fb77a5f6dc6d9078e8652f0472ae6df36211891910a952c64258a"
+  },
+  "interpretation": "Largest passing tested checkpoints for this hardware and these layouts. No universal limit, game rendering budget, continuous collision guarantee or momentum/energy closure is inferred.",
+  "limits": [
+    {
+      "hz": 120,
+      "largest_geometry_pass": 24,
+      "layout": "stack",
+      "load": "gravity",
+      "next_tested_failure": 25,
+      "profile": "default"
+    },
+    {
+      "hz": 120,
+      "largest_geometry_pass": 25,
+      "layout": "stack",
+      "load": "gravity",
+      "next_tested_failure": 26,
+      "profile": "slop-1mm"
+    },
+    {
+      "hz": 120,
+      "largest_geometry_pass": null,
+      "layout": "stack",
+      "load": "top",
+      "next_tested_failure": 5,
+      "profile": "default"
+    },
+    {
+      "hz": 120,
+      "largest_geometry_pass": 5,
+      "layout": "stack",
+      "load": "top",
+      "next_tested_failure": 6,
+      "profile": "slop-1mm"
+    },
+    {
+      "hz": 240,
+      "largest_geometry_pass": 50,
+      "layout": "stack",
+      "load": "gravity",
+      "next_tested_failure": 52,
+      "profile": "default"
+    },
+    {
+      "hz": 240,
+      "largest_geometry_pass": 52,
+      "layout": "stack",
+      "load": "gravity",
+      "next_tested_failure": 54,
+      "profile": "slop-1mm"
+    },
+    {
+      "hz": 240,
+      "largest_geometry_pass": 5,
+      "layout": "stack",
+      "load": "top",
+      "next_tested_failure": 6,
+      "profile": "default"
+    },
+    {
+      "hz": 240,
+      "largest_geometry_pass": 5,
+      "layout": "stack",
+      "load": "top",
+      "next_tested_failure": 6,
+      "profile": "slop-1mm"
+    },
+    {
+      "hz": 120,
+      "largest_geometry_pass": 2560,
+      "largest_repeated_timing_and_geometry_pass": 720,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "repeated_p95_us": [
+        6956,
+        7115
+      ],
+      "variable_timing_counts": [
+        800
+      ]
+    },
+    {
+      "hz": 240,
+      "largest_geometry_pass": 2560,
+      "largest_repeated_timing_and_geometry_pass": 320,
+      "layout": "grid",
+      "load": "gravity",
+      "profile": "default",
+      "repeated_p95_us": [
+        3766,
+        3840,
+        3620
+      ],
+      "variable_timing_counts": [
+        360
+      ]
+    }
+  ],
+  "measurements": {
+    "geometry_runs": 122,
+    "separate_timing_runs": 34
+  },
+  "protocol": {
+    "classifications": {
+      "A": "world center and linear velocity sampled as IEEE float32, elapsed wall ticks in integer microseconds; sampled peaks can miss sub-tick maxima",
+      "B": "no solver-reported contact diagnostic used by these gates",
+      "C": "nominal floor depth max(0,.025-y), full traversal y+.025<-.25, pair overlap max(0,min(.32-hypot(dx,dz),.05-abs(dy))); timing quantiles reconstructed from raw consecutive intervals",
+      "D": "ideal upright rigid cylinder nonpenetration and the declared geometry/protocol, not a calibration of Jolt; no fit to output",
+      "uncertainty": "unknown physical and machine variability; markers and float display precision do not establish accuracy"
+    },
+    "engine": "Godot 4.8 stable official, Jolt; same verified x86_64 binary at both rates; Ubuntu machine's CPU recorded without machine identifiers.",
+    "gates": {
+      "coin_overlap_at_most_m": 0.005,
+      "floor_overlap_at_most_m": 0.005,
+      "initial_center_error_at_most_m": 0.0002,
+      "initial_speed_at_most_m_s": 0.002,
+      "reject_floor_or_tile_escape": true,
+      "reject_full_sampled_slab_crossing": true,
+      "tail_max_speed_strictly_below_m_s": 0.12,
+      "timing_p95_at_most_ms": "1000/rate_hz, nearest-rank; report p99 and max separately"
+    },
+    "grid": {
+      "array": "copies of the exact base 5, 1.2 m X/Z tile spacing, ceil(sqrt(N/5)) columns",
+      "floor": "base 9 m by 7 m (top y=0), expanded to fit the grid with 1 m clearance across dimensions",
+      "loads": [
+        "gravity"
+      ],
+      "main_counts": [
+        5,
+        20,
+        80,
+        320,
+        640,
+        1280,
+        2560
+      ],
+      "profiles": [
+        "default"
+      ],
+      "timing": "one separately run matching fixture per case, no geometry observer, headless without intentional sleep, elapsed between consecutive physics callbacks inclusive of engine loop and scheduling but not a graphics or game measurement"
+    },
+    "interval": {
+      "hold_gravity_off_s": 0.1,
+      "phase": "published state before outgoing command, world +Y up, time reconstructed from fixed step and declared rate",
+      "sample_inclusive_s": [
+        0.0,
+        1.5
+      ],
+      "tail_speed_window_s": [
+        1.35,
+        1.5
+      ]
+    },
+    "purpose": "Distinguish geometric capacity of a single growing five-coin-base pile from headless wall-clock capacity of many awake copies of the five-coin control.",
+    "rates_hz": [
+      120,
+      240
+    ],
+    "refinement": "Keep all main counts, including failures. Probe intermediate counts at practical boundaries after screening, without assuming monotonicity. Repeat timing at the selected passing/failing boundary in independent runs; do not discard outliers or retune gates. If no tested count crosses a gate, report at least the largest observed pass, not a maximum. Keep original five-coin fixtures and periodic workflow unchanged.",
+    "stack": {
+      "additional_centers": "each new coin at x=0, z=.10 and y=.052 m higher than the previous coin",
+      "exact_base_centers_m": [
+        [
+          -0.19,
+          0.025,
+          0.0
+        ],
+        [
+          0.19,
+          0.025,
+          0.0
+        ],
+        [
+          0,
+          0.025,
+          0.36
+        ],
+        [
+          0,
+          0.077,
+          0.1
+        ],
+        [
+          0,
+          0.129,
+          0.1
+        ]
+      ],
+      "limits": "A falling or widening pile is not intrinsically unphysical; capacity is judged by the gates, not a requirement to retain its initial shape. Final height is supplemental.",
+      "loads": {
+        "gravity": "no authored force",
+        "top": "-800 N in world Y on the last coin only during [0.20,0.45) s"
+      },
+      "main_counts": [
+        5,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "profiles": [
+        "default",
+        "slop-1mm"
+      ]
+    },
+    "system": {
+      "ccd": true,
+      "coin_height_m": 0.05,
+      "coin_mass_kg": 0.005,
+      "coin_radius_m": 0.16,
+      "energy_or_momentum_closure_claim": false,
+      "floor_plane_y_m": 0.0,
+      "floor_slab_bottom_y_m": -0.25,
+      "game_push_controller": false,
+      "player": false,
+      "rotations_locked": true,
+      "sleep_disabled": true,
+      "translations_free": true
+    }
+  },
+  "schema_version": 1
+}

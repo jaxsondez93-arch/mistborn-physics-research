@@ -33,6 +33,22 @@ python3 tools/run_experiments.py --godot godot --pile-profile slop-1mm --out "$(
 
 Available profiles are `default`, `slop-1mm`, `speculative-2mm`, `thin-contacts`, and `thin-contacts-iter`. Non-default profiles run in an isolated temporary project made from `project.godot`, `lab.gd`, and `lab.tscn`, with the exact `override.cfg` and requested settings preserved in `profile_settings.json`; the observed settings are validated before results are written. The scheduled report keeps its default verdicts under `cases` and reruns `slop-1mm` under `pile_slop_1mm`. The profile only changes Jolt's contact-position correction slop; it does not change the 5 mm diagnostic gate or the production game's defaults.
 
+## Larger coin counts
+
+The opt-in capacity sweep separates one larger pile (`stack`) from many awake copies of the five-coin pile on one floor (`grid`). It has no player and is not a frame-rate test of the game. The grid uses counts divisible by five. Both fixtures measure 1.5 s after holding gravity off for 0.1 s. The stack can also use the same prescribed 800 N top-coin load and isolated 1 mm Jolt slop profile.
+
+```sh
+out=$(mktemp -d)
+python3 tools/run_capacity.py --godot godot --out "$out/stack" --layout stack \
+  --coins 5 8 16 32 64 --load both --profile both
+python3 tools/run_capacity.py --godot godot --out "$out/grid" --layout grid \
+  --coins 20 80 320 --timing
+godot --path . --script res://tools/coin_capacity.gd -- \
+  --layout=stack --coins=32 --hz=120 --load=gravity --watch
+```
+
+Geometry uses synchronized world-space centers and velocities from upright cylinders. The gates are at most 5 mm of nominal floor and coin-to-coin overlap, no sampled full slab crossing, containment on the floor or within the assigned tile, and speed below 0.12 m/s over the last 0.15 s. When requested, timing repeats the same fixture without recording coin states: its p95 is wall time between consecutive headless physics callbacks and is compared with one tick's time budget. That's a machine-specific physics-loop measurement, not a solver-only time or an estimate of rendered performance. The output keeps binary state traces, run logs, and a JSON summary. The [Ubuntu capacity sweep](results/coin-capacity-ubuntu.json) preserves all tested checkpoints, including repeats and failures; larger sweeps are not part of the five-minute refresh.
+
 ## Public refresh
 
 [GitHub Actions](../../actions) schedules the same synthetic fixtures every five minutes. GitHub can delay scheduled runs. When summarized observations change, the run archives its raw samples and updates `results/latest.json`; unchanged runs do not add commits or duplicate artifacts. A physics failure remains in the results; an incomplete or invalid run does not replace the last complete report. The workflow does not sync personal folders, game worktrees, or research diagrams.
