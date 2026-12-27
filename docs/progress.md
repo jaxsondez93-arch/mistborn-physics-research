@@ -125,3 +125,19 @@ STATUS: CONTINUE
 **Next smallest task:** Test 36 coins with the same matched fixture and gates to narrow the 32–40 bracket.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: test thirty-six coins
+
+**Task and failure criterion:** Test 36 coins inside the 32–40 bracket with three Push-off and three Push-on trials. Reject a pass for a mismatched start, invalid Push timing, nonfinite state, sampled slab crossing, or failure of an existing geometry gate. The five pinned game files and three harness files matched the hashes from the 40-coin run.
+
+**Files changed:** [The 36-coin result record](../results/native-pile-36.json) and this log only. The existing allocator staged a two-layer mound (21 + 15) at the shared player offset. No code, settings, masses, or gates changed.
+
+**Command and results:** `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --coins 36 --out "$OUT/matched"` completed six matched trials. All three trials per arm passed both the native and strict research gates; none recorded a floor exit or slab crossing. Push-off authored zero force and measured less than 0.001 mm worst floor and pair overlap. Push-on authored nonzero force on 90 steps per trial, with worst floor overlap 0.034 mm and worst pair overlap 1.561 mm. Verified SHA-256 for 14 raw files in `coin-native-36.AhsOoh`.
+
+**Benchmark record:** Fedora 45, Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d engine-reported debug build, Jolt, headless, 36 awake coins plus one awake player. Same 1200 N cap, 8 m/s relative-link setting, 2/10 solver steps, 20 mm slop and speculative distance, and coin CCD with a 0.25 penetration fraction. Each trial recorded 481 samples over 480 fixed steps (4 s). Instrumented wall medians / p99: Push off 0.762–0.832 / 1.710–2.453 ms; Push on 0.652–0.693 / 2.176–2.644 ms. Timing includes tracing and is not Hal capacity evidence.
+
+**Still unknown:** The cause of the 40-coin Push-on pair overlap, behavior inside the tested 36–40 bracket, sub-tick motion, live sandbox PGS, and Hal's headless/rendered real-time limits. This count ends at two layers while 40 begins a third; that difference is not a controlled diagnosis of the failure.
+
+**Next smallest task:** Test 38 coins with the same matched fixture and gates to narrow the 36–40 bracket.
+
+STATUS: CONTINUE
