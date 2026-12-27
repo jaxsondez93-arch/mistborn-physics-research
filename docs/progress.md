@@ -65,3 +65,23 @@ STATUS: CONTINUE
 **Next smallest task:** Run the same matched native comparison at 64 coins with the unchanged launcher and controller.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: native sixty-four-coin Push comparison
+
+**Task and failure criterion:** Run three Push-off and three Push-on trials at 120 Hz with the same native benchmark and gates as the 32-coin run. Mismatched initial states, invalid Push timing, nonfinite state, a sampled slab crossing, or an existing native or research gate failure invalidates a pass. Before running, the five staged game files and all three harness files matched the SHA-256 values recorded for 32 coins. The dirty game checkout, controller, masses, solver settings, and gates were untouched.
+
+**Files changed:** [The 64-coin result record](../results/native-pile-64.json) and this log only. The unchanged native group allocator staged 64 coins (28 + 21 + 15) and the existing player offset.
+
+**Command and results:** `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --coins 64 --out "$OUT/matched"` completed all six trials with valid, identical initial samples. This is the first failed checkpoint of the native scale sweep:
+
+- **Push off:** All three native and research verdicts failed. Worst nominal floor overlap was 20.114 mm, over the native 20 mm and research 5 mm gates. Pair overlap was 7.129 mm, over the 5 mm research gate. The controller authored zero force.
+- **Push on:** All three passed the native gate and the 5 mm floor gate (0.541–4.322 mm observed floor overlap), but failed the 5 mm pair gate (8.342–10.600 mm observed pair overlap). The controller authored force for 90 ticks in each trial.
+- No sampled floor exit or slab crossing occurred in either arm. The native solver reported a player contact near the worst floor sample at 0.433333 s in each off trial (B estimate). This suggests a contact interaction to isolate after bracketing; it does not establish the cause. Verified the 14 saved trace, template, and summary hashes in `coin-native-64.iKiUSP`.
+
+**Benchmark record:** Fedora 45 on Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d engine-reported debug build, headless, Jolt, 64 awake coins plus one awake player. Same 1200 N cap, 8 m/s relative-link setting, 2/10 position/velocity steps, 20 mm slop and speculative distance, coin CCD with a 0.25 penetration fraction. All six recorded 481 samples over 480 fixed steps (4 s). Instrumented callback wall medians / p99: Push off 1.816–1.894 / 5.770–5.958 ms; Push on 1.072–1.181 / 3.681–3.934 ms. These intervals include tracing and are not Hal capacity results.
+
+**Still unknown:** The failure cause, behavior between the previously passed 32-coin count and the failed 64-coin count, sub-tick motion, live sandbox PGS behavior, and Hal's headless/rendered real-time limits.
+
+**Next smallest task:** Run the unchanged matched fixture at 48 coins (three off, three on) to refine the 32–64 bracket before changing any solver or contact variable.
+
+STATUS: CONTINUE
