@@ -1,7 +1,7 @@
 extends Node3D
 
-const CASES: Array[String] = ["play", "pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift"]
-const LABELS: Array[String] = ["Play · push and pull", "Free pair · common line", "Free pair · raised line", "Floor · no push", "Floor · stick", "Floor · slide", "Floor · lift off"]
+const CASES: Array[String] = ["play", "pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift", "coin_drop", "coin_load", "coin_sphere", "coin_sphere_excluded"]
+const LABELS: Array[String] = ["Play · push and pull", "Free pair · common line", "Free pair · raised line", "Floor · no push", "Floor · stick", "Floor · slide", "Floor · lift off", "Coin · drop", "Coin · prescribed load", "Coin · sphere press", "Coin · sphere press excluded"]
 const LOADS := {
 	"floor_control": Vector3.ZERO,
 	"floor_stick": Vector3(3.0, -2.19, 0.0),
@@ -12,6 +12,11 @@ const RADIUS := 0.25
 const FRICTION := 0.5
 const SETTLE_S := 0.1
 const MEASURE_S := 0.2
+const COIN_MEASURE_S := 0.5
+const COIN_RADIUS := 0.16
+const COIN_HEIGHT := 0.05
+const COIN_MASS := 0.005
+const COIN_LOAD := Vector3(0.0, -800.0, 0.0)
 const PAIR_KICK := Vector3(0.2, 0.0, 0.0)
 const PLAYER_COLOR := Color(0.16, 0.7, 0.96)
 const TARGET_COLOR := Color(1.0, 0.48, 0.13)
@@ -98,15 +103,22 @@ func _physics_process(delta: float) -> void:
 	if _step == _last_step:
 		_finished = true
 		var v := _target.linear_velocity
-		_readout.text = "%.3f s · target velocity (%.3f, %.3f, %.3f) m/s" % [MEASURE_S, v.x, v.y, v.z]
+		_readout.text = "%.3f s · target velocity (%.3f, %.3f, %.3f) m/s" % [COIN_MEASURE_S if _fixture.begins_with("coin_") else MEASURE_S, v.x, v.y, v.z]
 		if not _batch.is_empty():
 			_pending = _batch.pop_front()
 		elif _emit_trace:
 			get_tree().quit()
 		return
-	if _player != null:
+	if _fixture.begins_with("pair_"):
 		if _step == 0:
 			_apply_pair(PAIR_KICK)
+	elif _fixture.begins_with("coin_"):
+		if _step == 0:
+			_target.gravity_scale = 1.0
+			if _player != null:
+				_player.gravity_scale = 1.0
+		if _fixture != "coin_drop":
+			_target.apply_central_force(COIN_LOAD)
 	else:
 		_target.apply_central_force(LOADS[_fixture])
 
@@ -118,7 +130,7 @@ func _start(id: String) -> void:
 	_player = null
 	_finished = false
 	_step = -roundi(SETTLE_S * Engine.physics_ticks_per_second)
-	_last_step = roundi(MEASURE_S * Engine.physics_ticks_per_second)
+	_last_step = roundi((COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S) * Engine.physics_ticks_per_second)
 	_picker.select(CASES.find(id))
 	_readout.text = ""
 	if id == "play":
@@ -129,12 +141,75 @@ func _start(id: String) -> void:
 		_player = _body("Player", Vector3(-1, 1, 0), 2.0, true, false, PLAYER_COLOR)
 		_target = _body("Metal", Vector3(1, 1.45 if id == "pair_raised" else 1.0, 0), 1.0, true, false, TARGET_COLOR)
 		_instructions.text = "One equal/opposite kick · gravity and contacts off"
+	elif id.begins_with("coin_"):
+		var drop := id == "coin_drop"
+		_target = _coin(Vector3(0, 0.65 if drop else COIN_HEIGHT * 0.5, 0), drop, TARGET_COLOR)
+		if id == "coin_sphere" or id == "coin_sphere_excluded":
+			_player = _sphere_player()
+			if id == "coin_sphere_excluded":
+				_player.add_collision_exception_with(_target)
+				_target.add_collision_exception_with(_player)
+		_instructions.text = "Coin · prescribed world load: (0, -800, 0) N" if not drop else "Coin · gravity release, no authored load"
 	else:
 		_target = _body("Load", Vector3(0, RADIUS, 0), 1.0, false, true, TARGET_COLOR)
 		var force: Vector3 = LOADS[id]
 		_instructions.text = "Prescribed world load: (%.2f, %.2f, 0) N" % [force.x, force.y]
 	if id != "play":
-		_readout.text = "Settling for 0.1 s · recording the next 0.2 s"
+		_readout.text = "Settling for 0.1 s · recording the next %.1f s" % (COIN_MEASURE_S if id.begins_with("coin_") else MEASURE_S)
+
+func _coin(center: Vector3, hold_gravity: bool, color: Color) -> RigidBody3D:
+	var body := RigidBody3D.new()
+	body.name = "Coin"
+	body.position = center
+	body.mass = COIN_MASS
+	body.gravity_scale = 0.0 if hold_gravity else 1.0
+	body.lock_rotation = true
+	body.axis_lock_linear_x = true
+	body.axis_lock_linear_z = true
+	body.continuous_cd = true
+	body.can_sleep = false
+	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.physics_material_override = _surface()
+	body.max_contacts_reported = 8
+	body.contact_monitor = true
+	var shape := CylinderShape3D.new()
+	shape.radius = COIN_RADIUS
+	shape.height = COIN_HEIGHT
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = COIN_RADIUS
+	mesh.bottom_radius = COIN_RADIUS
+	mesh.height = COIN_HEIGHT
+	mesh.radial_segments = 32
+	_add_geometry(body, shape, mesh, color)
+	_actors.add_child(body)
+	return body
+
+func _sphere_player() -> RigidBody3D:
+	var body := RigidBody3D.new()
+	body.name = "Player"
+	body.position = Vector3(0, 1.0, 0)
+	body.mass = 70.0
+	body.gravity_scale = 0.0
+	body.axis_lock_linear_x = true
+	body.axis_lock_linear_z = true
+	body.lock_rotation = true
+	body.can_sleep = false
+	body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	body.physics_material_override = _surface()
+	body.max_contacts_reported = 8
+	body.contact_monitor = true
+	var shape := SphereShape3D.new()
+	shape.radius = 0.25
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.25
+	mesh.height = 0.5
+	mesh.radial_segments = 24
+	mesh.rings = 12
+	_add_geometry(body, shape, mesh, PLAYER_COLOR)
+	_actors.add_child(body)
+	return body
 
 func _play(dt: float) -> void:
 	if _player.position.y < -3.0 or _target.position.y < -3.0:
@@ -219,28 +294,40 @@ func _surface() -> PhysicsMaterial:
 	return material
 
 func _emit_settings(dt: float) -> void:
+	var coin := _fixture.begins_with("coin_")
+	var force: Vector3 = COIN_LOAD if coin and _fixture != "coin_drop" else LOADS.get(_fixture, Vector3.ZERO)
 	_emit({"kind": "settings", "dt_s": dt, "engine": Engine.get_version_info().string,
-		"measure_s": MEASURE_S, "settle_s": SETTLE_S, "radius_m": RADIUS, "friction": FRICTION,
-		"gravity_m_s2": _gravity if _player == null else 0.0,
-		"target_mass_kg": _target.mass, "player_mass_kg": _player.mass if _player != null else 0.0,
-		"force_n": _xyz(LOADS.get(_fixture, Vector3.ZERO)),
-		"target_impulse_ns": _xyz(PAIR_KICK if _player != null else Vector3.ZERO),
+		"measure_s": COIN_MEASURE_S if coin else MEASURE_S, "settle_s": SETTLE_S,
+		"radius_m": COIN_RADIUS if coin else RADIUS, "friction": FRICTION,
+		"gravity_m_s2": 0.0 if _fixture.begins_with("pair_") else _gravity,
+		"target_mass_kg": _target.mass,
+		"player_mass_kg": _player.mass if _player != null else 0.0,
+		"force_n": _xyz(force),
+		"target_impulse_ns": _xyz(PAIR_KICK if _fixture.begins_with("pair_") else Vector3.ZERO),
+		"target_half_height_m": COIN_HEIGHT * 0.5 if coin else null,
+		"floor_bottom_y_m": -0.25,
+		"target_ccd": _target.continuous_cd,
+		"player_target_collision_excluded": _fixture == "coin_sphere_excluded",
+		"penetration_slop_m": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/penetration_slop", 0.02),
+		"ccd_max_penetration_fraction": ProjectSettings.get_setting("physics/jolt_physics_3d/simulation/continuous_cd_max_penetration", 0.25),
 		"frame": "Godot world; positive Y up; slab top at Y=0",
 		"phase": "synchronized body state before the outgoing command; exact Jolt report application time unknown"})
 
 func _sample(dt: float) -> void:
 	_emit({"kind": "sample", "step": _step, "time_s": _step * dt,
 		"target": _state(_target), "player": _state(_player) if _player != null else null,
-		"contacts": _floor_reports()})
+		"contacts": _contact_reports()})
 
-func _floor_reports() -> Variant:
+func _contact_reports() -> Variant:
 	var state := PhysicsServer3D.body_get_direct_state(_target.get_rid())
 	if state == null:
 		return null
 	var reports: Array[Dictionary] = []
 	for i in range(state.get_contact_count()):
-		if state.get_contact_collider_object(i) == _floor:
-			reports.append({"point_reported_m": _xyz(state.get_contact_local_position(i)),
+		var collider := state.get_contact_collider_object(i)
+		if collider == _floor or collider == _player:
+			reports.append({"collider": "Floor" if collider == _floor else "Player",
+				"point_reported_m": _xyz(state.get_contact_local_position(i)),
 				"normal_reported": _xyz(state.get_contact_local_normal(i)),
 				"point_velocity_reported_m_s": _xyz(state.get_contact_local_velocity_at_position(i)),
 				"impulse_reported_ns": _xyz(state.get_contact_impulse(i))})

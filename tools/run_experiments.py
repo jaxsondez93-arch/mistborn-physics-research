@@ -10,10 +10,17 @@ import shutil
 import subprocess
 import sys
 
-CASES = ("pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift")
+OLD_CASES = ("pair_central", "pair_raised", "floor_control", "floor_stick", "floor_slide", "floor_lift")
+COIN_CASES = ("coin_drop", "coin_load", "coin_sphere", "coin_sphere_excluded")
+CASES = OLD_CASES + COIN_CASES
 RATES = (120, 240)
 MEASURE = 0.2
+COIN_MEASURE = 0.5
 SETTLE = 0.1
+COIN_RADIUS = 0.16
+COIN_HALF_HEIGHT = 0.025
+COIN_MASS = 0.005
+PENETRATION_GATE = -0.005
 GRAVITY = 9.81
 ZERO = [0.0, 0.0, 0.0]
 KICK = [0.2, 0.0, 0.0]
@@ -70,6 +77,32 @@ def rounded(x):
 
 
 def check_settings(case, hz, s):
+    if case in COIN_CASES:
+        sphere = case in ("coin_sphere", "coin_sphere_excluded")
+        drop = case == "coin_drop"
+        expected = {"hz": hz, "dt_s": 1 / hz, "measure_s": COIN_MEASURE, "settle_s": SETTLE,
+                    "gravity_m_s2": GRAVITY, "radius_m": COIN_RADIUS, "target_mass_kg": COIN_MASS,
+                    "player_mass_kg": 70.0 if sphere else 0.0, "target_half_height_m": COIN_HALF_HEIGHT,
+                    "floor_bottom_y_m": -0.25, "target_ccd": True,
+                    "player_target_collision_excluded": case == "coin_sphere_excluded",
+                    "penetration_slop_m": .02, "ccd_max_penetration_fraction": .25}
+        for key, value in expected.items():
+            actual = s.get(key)
+            if isinstance(value, bool):
+                valid = actual is value
+            else:
+                try:
+                    valid = math.isclose(float(actual), value, rel_tol=0.0, abs_tol=1e-7)
+                except (TypeError, ValueError):
+                    valid = False
+            if not valid:
+                raise ValueError(f"unexpected {key} for {case} at {hz} Hz: {actual}")
+        force = ZERO if drop else [0.0, -800.0, 0.0]
+        if (not isinstance(s.get("engine"), str) or not s["engine"]
+                or not close(vec(s["force_n"]), force, 1e-6)
+                or not close(vec(s["target_impulse_ns"]), ZERO, 1e-7)):
+            raise ValueError(f"unexpected actuator or engine settings for {case} at {hz} Hz")
+        return
     on_floor = case in FLOOR_LOADS
     expected = {"hz": hz, "dt_s": 1 / hz, "measure_s": MEASURE, "settle_s": SETTLE,
                 "gravity_m_s2": GRAVITY if on_floor else 0.0, "friction": .5,
@@ -103,7 +136,7 @@ def run_rate(godot, repo, out, hz):
                 events.append(json.loads(line[4:]))
             except json.JSONDecodeError as e:
                 raise ValueError(f"invalid LAB JSON at {hz} Hz: {e}") from e
-    expected = len(CASES) * (1 + hz // 5 + 1)
+    expected = sum(1 + int(round((COIN_MEASURE if c in COIN_CASES else MEASURE) * hz)) + 1 for c in CASES)
     if len(events) != expected:
         raise ValueError(f"expected {expected} LAB records at {hz} Hz, got {len(events)}; see preserved logs")
     grouped = {c: {"settings": [], "samples": []} for c in CASES}
@@ -119,7 +152,8 @@ def run_rate(godot, repo, out, hz):
         else:
             raise ValueError(f"unexpected LAB record kind {kind!r}")
     for case, g in grouped.items():
-        if len(g["settings"]) != 1 or len(g["samples"]) != hz // 5 + 1:
+        sample_count = int(round((COIN_MEASURE if case in COIN_CASES else MEASURE) * hz)) + 1
+        if len(g["settings"]) != 1 or len(g["samples"]) != sample_count:
             raise ValueError(f"incomplete records for {case} at {hz} Hz")
         check_settings(case, hz, g["settings"][0])
         g["samples"].sort(key=lambda s: s.get("step", -1))
@@ -222,6 +256,66 @@ def floor_summary(case, g):
             "verdict": verdict}
 
 
+def coin_summary(case, g):
+    samples = g["samples"]
+    settings = g["settings"][0]
+    sphere = case in ("coin_sphere", "coin_sphere_excluded")
+    states = [state(sample["target"]) for sample in samples]
+    bottoms = [position[1] - COIN_HALF_HEIGHT for position, _, _ in states]
+    tops = [position[1] + COIN_HALF_HEIGHT for position, _, _ in states]
+    contacts_by_sample = [sample.get("contacts") for sample in samples]
+    if any(not isinstance(contacts, list) for contacts in contacts_by_sample):
+        raise ValueError(f"missing contact array for {case}")
+    floor_contacts = [any(contact.get("collider") == "Floor" for contact in contacts) for contacts in contacts_by_sample]
+    player_contacts = [any(contact.get("collider") == "Player" for contact in contacts) for contacts in contacts_by_sample]
+    min_index = min(range(len(bottoms)), key=bottoms.__getitem__)
+    min_contacts = contacts_by_sample[min_index]
+    min_floor = any(contact.get("collider") == "Floor" for contact in min_contacts)
+    min_player = any(contact.get("collider") == "Player" for contact in min_contacts)
+    initial = states[0]
+    below_slab = [position[1] - COIN_HALF_HEIGHT < -0.25 for position, _, _ in states]
+    min_bottom = bottoms[min_index]
+    gates = {"min_bottom_depth_within_5mm": min_bottom >= PENETRATION_GATE,
+             "no_sampled_coin_crossing_below_floor_slab": not any(below_slab)}
+    initial_ok = abs(initial[0][1] - (0.65 if case == "coin_drop" else COIN_HALF_HEIGHT)) <= .005
+    if sphere:
+        player_states = [state(sample["player"]) for sample in samples]
+        initial_player_ok = (abs(player_states[0][0][1] - 1.0) <= .005
+                             and norm(player_states[0][1]) <= .005)
+        initial_ok = initial_ok and initial_player_ok
+    else:
+        player_states = None
+        initial_ok = initial_ok and all(sample["player"] is None for sample in samples)
+    verdict = ("PASS" if all(gates.values()) else "FAIL") if initial_ok else "UNVERIFIED: initial-condition confound"
+    return {"case": case, "hz": int(settings["hz"]),
+            "classification": {"states": "A", "contacts": "B solver estimates", "geometry": "C", "ideal_nonpenetration": "D"},
+            "evidence": {"system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+                         "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+                         "interval": f"{COIN_MEASURE} s after {SETTLE} s settling at t=0 release/load",
+                         "reconstruction": "nominal coin bottom/top from center Y ± declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+                         "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+                         "uncertainty": "unknown; printed precision is not accuracy",
+                         "initial_conditions": {"coin_center_y_m": initial[0][1], "coin_velocity_m_s": initial[1],
+                                                "player_center_y_m": player_states[0][0][1] if player_states else None,
+                                                "player_velocity_m_s": player_states[0][1] if player_states else None}},
+            "measured": {"minimum_nominal_bottom_y_m": min_bottom, "minimum_nominal_top_y_m": min(tops),
+                         "minimum_bottom_sample_time_s": samples[min_index]["time_s"],
+                         "minimum_bottom_sample_step": samples[min_index]["step"],
+                         "minimum_bottom_contact_report": min_contacts,
+                         "sampled_below_floor_slab": any(below_slab),
+                         "any_floor_contact_report": any(floor_contacts), "floor_contact_sample_count": sum(floor_contacts),
+                         "any_player_contact_report": any(player_contacts), "player_contact_sample_count": sum(player_contacts),
+                         "contacts_at_minimum_bottom": {"floor": min_floor, "player": min_player},
+                         "endpoint_center_y_m": states[-1][0][1], "endpoint_velocity_m_s": states[-1][1]},
+            "gates": gates,
+            "reference": {"floor_top_y_m": 0.0, "floor_bottom_y_m": float(settings["floor_bottom_y_m"]),
+                          "target_half_height_m": COIN_HALF_HEIGHT, "penetration_depth_gate_m": PENETRATION_GATE,
+                          "gravity_m_s2": GRAVITY, "applied_force_n": vec(settings["force_n"]),
+                          "target_mass_kg": COIN_MASS, "player_mass_kg": float(settings["player_mass_kg"]),
+                          "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure"},
+            "verdict": verdict}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", required=True, type=Path)
@@ -247,7 +341,12 @@ def main():
         for hz in RATES:
             for case in CASES:
                 group = all_groups[(case, hz)]
-                results.append(pair_summary(case, group) if case.startswith("pair_") else floor_summary(case, group))
+                if case.startswith("pair_"):
+                    results.append(pair_summary(case, group))
+                elif case in COIN_CASES:
+                    results.append(coin_summary(case, group))
+                else:
+                    results.append(floor_summary(case, group))
         for case in ("floor_control", "floor_stick", "floor_slide", "floor_lift"):
             r0, r1 = [next(x for x in results if x["case"] == case and x["hz"] == hz) for hz in RATES]
             s0, s1 = all_groups[(case, 120)]["samples"][0], all_groups[(case, 240)]["samples"][0]
@@ -262,7 +361,31 @@ def main():
             for r in (r0, r1):
                 r["cross_rate_endpoint"] = {"position_difference_m": endpoint_pos, "velocity_difference_m_s": endpoint_vel,
                                              "pass": endpoint_pos <= .010 and endpoint_vel <= .025}
+        for case in ("coin_sphere", "coin_sphere_excluded"):
+            r0, r1 = [next(x for x in results if x["case"] == case and x["hz"] == hz) for hz in RATES]
+            initial_values = [all_groups[(case, hz)]["samples"][0] for hz in RATES]
+            pos_diff = norm(sub(state(initial_values[0]["player"])[0], state(initial_values[1]["player"])[0]))
+            vel_diff = norm(sub(state(initial_values[0]["player"])[1], state(initial_values[1]["player"])[1]))
+            coin_pos_diff = abs(state(initial_values[0]["target"])[0][1] - state(initial_values[1]["target"])[0][1])
+            matched = pos_diff <= .005 and vel_diff <= .005 and coin_pos_diff <= .005
+            for r in (r0, r1):
+                r["cross_rate_initial_conditions"] = {"player_position_difference_m": pos_diff,
+                    "player_velocity_difference_m_s": vel_diff, "coin_center_y_difference_m": coin_pos_diff, "matched": matched}
+                if not matched:
+                    r["verdict"] = "UNVERIFIED: cross-rate initial-condition confound"
+        for hz in RATES:
+            inc = next(x for x in results if x["case"] == "coin_sphere" and x["hz"] == hz)
+            exc = next(x for x in results if x["case"] == "coin_sphere_excluded" and x["hz"] == hz)
+            difference = exc["measured"]["minimum_nominal_bottom_y_m"] - inc["measured"]["minimum_nominal_bottom_y_m"]
+            comparison = {"same_rate": hz, "minimum_bottom_depth_contribution_m": difference,
+                          "deeper_than_fixed_5mm_gate": difference > -PENETRATION_GATE,
+                          "interpretation": "A/B state contrast measures the contribution of enabling mutual collision; contact B impulse is not used as closure proof.",
+                          "initial_condition_confounded": not (inc["cross_rate_initial_conditions"]["matched"]
+                                                               and exc["cross_rate_initial_conditions"]["matched"])}
+            inc["matched_sphere_comparison"] = dict(comparison, comparison_case="coin_sphere_excluded")
+            exc["matched_sphere_comparison"] = dict(comparison, comparison_case="coin_sphere")
         summary = {"schema_version": 1, "rates_hz": list(RATES), "measure_s": MEASURE,
+                   "case_measure_s": {case: COIN_MEASURE if case in COIN_CASES else MEASURE for case in CASES},
                    "engines": {str(hz): all_groups[("pair_central", hz)]["settings"][0]["engine"] for hz in RATES},
                    "cases": [rounded(x) for x in results]}
         # Full parsed output, including every sample and settings record, remains local to this run.
