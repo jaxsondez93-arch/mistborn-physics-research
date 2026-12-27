@@ -1,4 +1,16 @@
 {
+  "case_measure_s": {
+    "coin_drop": 0.5,
+    "coin_load": 0.5,
+    "coin_sphere": 0.5,
+    "coin_sphere_excluded": 0.5,
+    "floor_control": 0.2,
+    "floor_lift": 0.2,
+    "floor_slide": 0.2,
+    "floor_stick": 0.2,
+    "pair_central": 0.2,
+    "pair_raised": 0.2
+  },
   "cases": [
     {
       "case": "pair_central",
@@ -390,6 +402,717 @@
       "verdict": "PASS"
     },
     {
+      "case": "coin_drop",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.65,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": null,
+          "player_velocity_m_s": null
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 18,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0004088,
+              -0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.0817507,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.0817507,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.0817507,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.0817507,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 45,
+        "minimum_bottom_sample_time_s": 0.375,
+        "minimum_nominal_bottom_y_m": -0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 0.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "coin_load",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": null,
+          "player_velocity_m_s": null
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 120,
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 61,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0004088,
+              -0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 0,
+        "minimum_bottom_sample_time_s": 0.0,
+        "minimum_nominal_bottom_y_m": -0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 0.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "coin_sphere",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "cross_rate_initial_conditions": {
+        "coin_center_y_difference_m": 0.0,
+        "matched": true,
+        "player_position_difference_m": 0.0,
+        "player_velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": 1.0,
+          "player_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": false,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 120,
+      "matched_sphere_comparison": {
+        "comparison_case": "coin_sphere_excluded",
+        "deeper_than_fixed_5mm_gate": true,
+        "initial_condition_confounded": false,
+        "interpretation": "A/B state contrast measures the contribution of enabling mutual collision; contact B impulse is not used as closure proof.",
+        "minimum_bottom_depth_contribution_m": 0.0224093,
+        "same_rate": 120
+      },
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": true,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": true
+        },
+        "endpoint_center_y_m": 0.0026192,
+        "endpoint_velocity_m_s": [
+          0.0,
+          -3.58e-05,
+          0.0
+        ],
+        "floor_contact_sample_count": 61,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              2.5,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              -0.1131369,
+              -0.0099069,
+              -0.1131375
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0099069,
+              0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0099069,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0099069,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Player",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              0.0,
+              0.0400931,
+              0.0
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 47,
+        "minimum_bottom_sample_time_s": 0.3916667,
+        "minimum_nominal_bottom_y_m": -0.0224094,
+        "minimum_nominal_top_y_m": 0.0275906,
+        "player_contact_sample_count": 15,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 70.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "coin_sphere_excluded",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "cross_rate_initial_conditions": {
+        "coin_center_y_difference_m": 0.0,
+        "matched": true,
+        "player_position_difference_m": 0.0,
+        "player_velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": 1.0,
+          "player_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 120,
+      "matched_sphere_comparison": {
+        "comparison_case": "coin_sphere",
+        "deeper_than_fixed_5mm_gate": true,
+        "initial_condition_confounded": false,
+        "interpretation": "A/B state contrast measures the contribution of enabling mutual collision; contact B impulse is not used as closure proof.",
+        "minimum_bottom_depth_contribution_m": 0.0224093,
+        "same_rate": 120
+      },
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 61,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0004088,
+              -0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.08175,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 0,
+        "minimum_bottom_sample_time_s": 0.0,
+        "minimum_nominal_bottom_y_m": -0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 70.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "PASS"
+    },
+    {
       "case": "pair_central",
       "classification": {
         "reconstructions": "C",
@@ -775,6 +1498,717 @@
         "slide_dx_m": 0.06,
         "slide_vx_m_s": 0.6,
         "static_threshold_n": 6.0
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "coin_drop",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.65,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": null,
+          "player_velocity_m_s": null
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 36,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -1e-07,
+              0.003214,
+              -1e-07
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.6427998,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.6427998,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.6427998,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.6427998,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 87,
+        "minimum_bottom_sample_time_s": 0.3625,
+        "minimum_nominal_bottom_y_m": 0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 0.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "coin_load",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": null,
+          "player_velocity_m_s": null
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 240,
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 121,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0002044,
+              -0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 0,
+        "minimum_bottom_sample_time_s": 0.0,
+        "minimum_nominal_bottom_y_m": -0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 0.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "coin_sphere",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "cross_rate_initial_conditions": {
+        "coin_center_y_difference_m": 0.0,
+        "matched": true,
+        "player_position_difference_m": 0.0,
+        "player_velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": 1.0,
+          "player_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": false,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 240,
+      "matched_sphere_comparison": {
+        "comparison_case": "coin_sphere_excluded",
+        "deeper_than_fixed_5mm_gate": true,
+        "initial_condition_confounded": false,
+        "interpretation": "A/B state contrast measures the contribution of enabling mutual collision; contact B impulse is not used as closure proof.",
+        "minimum_bottom_depth_contribution_m": 0.0225011,
+        "same_rate": 240
+      },
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": true,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": true
+        },
+        "endpoint_center_y_m": 0.0026192,
+        "endpoint_velocity_m_s": [
+          0.0,
+          -7.15e-05,
+          0.0
+        ],
+        "floor_contact_sample_count": 121,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              2.5,
+              -0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0214184,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0214184,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            "point_reported_m": [
+              0.1131377,
+              -0.0214184,
+              -0.1131362
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0214184,
+              -0.1131375
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Player",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              0.0,
+              0.0285816,
+              0.0
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 94,
+        "minimum_bottom_sample_time_s": 0.3916667,
+        "minimum_nominal_bottom_y_m": -0.0225011,
+        "minimum_nominal_top_y_m": 0.0274989,
+        "player_contact_sample_count": 31,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 70.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "coin_sphere_excluded",
+      "classification": {
+        "contacts": "B solver estimates",
+        "geometry": "C",
+        "ideal_nonpenetration": "D",
+        "states": "A"
+      },
+      "cross_rate_initial_conditions": {
+        "coin_center_y_difference_m": 0.0,
+        "matched": true,
+        "player_position_difference_m": 0.0,
+        "player_velocity_difference_m_s": 0.0
+      },
+      "evidence": {
+        "initial_conditions": {
+          "coin_center_y_m": 0.025,
+          "coin_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "player_center_y_m": 1.0,
+          "player_velocity_m_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "interval": "0.5 s after 0.1 s settling at t=0 release/load",
+        "reconstruction": "nominal coin bottom/top from center Y \u00b1 declared half-height; sampled below-slab test compares nominal bottom with floor bottom",
+        "reference_assumptions": "independent ideal nonpenetration: nominal coin bottom >= floor top Y=0; fixed diagnostic depth gate -0.005 m; no force-fit to output",
+        "state_source": "direct synchronized sampled state before outgoing force; contacts are solver-reported estimates with unknown application phase",
+        "system_boundary": "0.005 kg rotation-locked coin and world floor; plus 70 kg sphere for sphere cases",
+        "uncertainty": "unknown; printed precision is not accuracy"
+      },
+      "gates": {
+        "min_bottom_depth_within_5mm": true,
+        "no_sampled_coin_crossing_below_floor_slab": true
+      },
+      "hz": 240,
+      "matched_sphere_comparison": {
+        "comparison_case": "coin_sphere",
+        "deeper_than_fixed_5mm_gate": true,
+        "initial_condition_confounded": false,
+        "interpretation": "A/B state contrast measures the contribution of enabling mutual collision; contact B impulse is not used as closure proof.",
+        "minimum_bottom_depth_contribution_m": 0.0225011,
+        "same_rate": 240
+      },
+      "measured": {
+        "any_floor_contact_report": true,
+        "any_player_contact_report": false,
+        "contacts_at_minimum_bottom": {
+          "floor": true,
+          "player": false
+        },
+        "endpoint_center_y_m": 0.025,
+        "endpoint_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "floor_contact_sample_count": 121,
+        "minimum_bottom_contact_report": [
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              -0.0,
+              0.0002044,
+              -0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131368,
+              -0.0,
+              -0.113137
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              -0.1131372,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131371,
+              -0.0,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          },
+          {
+            "collider": "Floor",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              -3.97e-05,
+              1.0,
+              -2.98e-05
+            ],
+            "point_reported_m": [
+              0.1131372,
+              -0.0,
+              -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.040875,
+              0.0
+            ]
+          }
+        ],
+        "minimum_bottom_sample_step": 0,
+        "minimum_bottom_sample_time_s": 0.0,
+        "minimum_nominal_bottom_y_m": -0.0,
+        "minimum_nominal_top_y_m": 0.05,
+        "player_contact_sample_count": 0,
+        "sampled_below_floor_slab": false
+      },
+      "reference": {
+        "applied_force_n": [
+          0.0,
+          -800.0,
+          0.0
+        ],
+        "contact_impulse_interpretation": "solver estimate only; not proof of momentum closure",
+        "floor_bottom_y_m": -0.25,
+        "floor_top_y_m": 0.0,
+        "gravity_m_s2": 9.81,
+        "penetration_depth_gate_m": -0.005,
+        "player_mass_kg": 70.0,
+        "target_half_height_m": 0.025,
+        "target_mass_kg": 0.005
       },
       "verdict": "PASS"
     }
