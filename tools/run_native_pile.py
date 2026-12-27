@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the 16-coin mound under the game's native GroupTrial Push at 120 Hz."""
+"""Replay a coin mound under the game's native GroupTrial Push at 120 Hz."""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ import sys
 
 from run_capacity import RECORD, cpu_report, geometry_gates, mound_layers, mound_template, reconstruct
 
-COINS, HZ, REPEATS = 16, 120, 3
+BOOTSTRAP_COINS, HZ, REPEATS = 16, 120, 3
 DURATION, BURN, TAIL = 4., .75, .4
 STEPS = round(DURATION * HZ)
 FORCE = struct.Struct('<3f')
@@ -26,9 +26,9 @@ NATIVE_FILES = ('project.godot', 'levels/fixed_anchor.tscn', 'levels/fixed_ancho
                 'levels/group_trial.gd', 'allomancy/push.gd')
 
 
-def check_settings(settings, mode):
-    exact = {'push_mode': mode, 'coins': COINS, 'hz': HZ, 'physics_engine': 'Jolt Physics',
-             'coin_ccd': True, 'coin_sleep_enabled': False}
+def check_settings(settings, mode, coins):
+    exact = {'push_mode': mode, 'coins': coins, 'bootstrap_coins': BOOTSTRAP_COINS,
+             'hz': HZ, 'physics_engine': 'Jolt Physics', 'coin_ccd': True, 'coin_sleep_enabled': False}
     expected = {'duration_s': DURATION, 'burn_s': BURN, 'tail_s': TAIL, 'gravity_m_s2': 9.81,
                 'run_limit_m_s': 8., 'run_cap_n': 1200., 'coin_mass_kg': .005, 'coin_radius_m': .16,
                 'coin_height_m': .05, 'floor_top_y_m': 0., 'player_mass_kg': 70.}
@@ -42,14 +42,15 @@ def check_settings(settings, mode):
         raise ValueError('native player did not start at the shared pile offset')
 
 
-def command_summary(path, mode):
-    if path.stat().st_size != STEPS * COINS * FORCE.size:
+def command_summary(path, mode, coins):
+    if path.stat().st_size != STEPS * coins * FORCE.size:
         raise ValueError('unexpected number of authored force records')
     active_steps = set()
     peak = 0.
+    tick_bytes = coins * FORCE.size
     with path.open('rb') as trace:
         for step in range(STEPS):
-            for force in FORCE.iter_unpack(trace.read(COINS * FORCE.size)):
+            for force in FORCE.iter_unpack(trace.read(tick_bytes)):
                 magnitude = math.hypot(*force)
                 if not math.isfinite(magnitude):
                     raise ValueError(f'non-finite authored force at step {step}')
@@ -73,12 +74,13 @@ def measured_clock(done):
             'instrumented_wall_p99_us': sorted(ticks)[math.ceil(.99 * STEPS) - 1]}
 
 
-def run_one(godot, game, probe, template, folder, mode):
+def run_one(godot, game, probe, template, folder, mode, coins):
     folder.mkdir()
     env = dict(os.environ, MISTBORN_NATIVE_PUSH=mode, MISTBORN_NATIVE_OUTPUT=str(folder),
                MISTBORN_NATIVE_TEMPLATE=str(template))
     args = [godot, '--headless', '--fixed-fps', str(HZ), '--path', str(game), '--script', str(probe), '--',
-            '--benchmark', '--setup=stress-contained', '--contained-coins=16', '--hz=120', '--speed-limit=8']
+            '--benchmark', '--setup=stress-contained', f'--contained-coins={BOOTSTRAP_COINS}',
+            f'--hz={HZ}', '--speed-limit=8']
     log = folder / 'godot.log'
     with log.open('w', encoding='utf-8') as output:
         proc = subprocess.run(args, stdout=output, stderr=subprocess.STDOUT, env=env, timeout=30)
@@ -100,16 +102,17 @@ def run_one(godot, game, probe, template, folder, mode):
             native = json.loads(line.removeprefix('COIN_GROUP '))
     if (settings is None or done is None or native is None or proc.returncode not in (0, 1)
             or native['pass'] != (proc.returncode == 0) or native['steps'] != STEPS
-            or native['coins'] != COINS or native['blocks'] != 0 or native['setup'] != 'stress-contained'):
+            or native['coins'] != coins or native['targets'] != coins or native['blocks'] != 0
+            or native['setup'] != 'stress-contained'):
         raise ValueError(f'incomplete or mismatched native report; see {log}')
-    check_settings(settings, mode)
+    check_settings(settings, mode, coins)
     if not math.isfinite(native['peak_speed_m_s']) or not math.isfinite(settings['max_linear_velocity_m_s']):
         raise ValueError(f'{log}: non-finite native speed diagnostic')
     state_path = folder / 'world.f32'
-    geometry = reconstruct(state_path, settings, 'mound', COINS, HZ, duration_s=DURATION, tail_s=TAIL)
+    geometry = reconstruct(state_path, settings, 'mound', coins, HZ, duration_s=DURATION, tail_s=TAIL)
     gates = geometry_gates(geometry)
     clock = measured_clock(done)
-    actuation = command_summary(folder / 'authored-force.f32', mode)
+    actuation = command_summary(folder / 'authored-force.f32', mode, coins)
     verdict = ('UNVERIFIED' if not gates['initial_pose'] or not gates['initial_speed']
                else 'PASS' if native['pass'] and all(gates.values()) else 'FAIL')
     print(f'{folder.name}: native={native["pass"]} strict={verdict}; floor={geometry["peak_floor_overlap_m"]*1000:.3f} mm; '
@@ -125,7 +128,10 @@ def main():
     p.add_argument('--game', required=True, type=Path, help='native game project directory with imported assets')
     p.add_argument('--game-commit', required=True, help='commit used to stage the unchanged game project')
     p.add_argument('--out', required=True, type=Path)
+    p.add_argument('--coins', type=int, default=BOOTSTRAP_COINS, help=f'mound size ({BOOTSTRAP_COINS} or more)')
     a = p.parse_args()
+    if a.coins < BOOTSTRAP_COINS:
+        p.error(f'--coins must be at least {BOOTSTRAP_COINS}')
     executable = shutil.which(a.godot)
     if not executable:
         p.error('Godot executable was not found')
@@ -137,18 +143,18 @@ def main():
     hashes = {name: hashlib.sha256((game / name).read_bytes()).hexdigest() for name in NATIVE_FILES}
     probe = Path(__file__).resolve().with_name('native_pile_probe.gd')
     template_file = out / 'template.json'
-    template_file.write_text(json.dumps(mound_template(*mound_layers(COINS)), indent=2) + '\n', encoding='utf-8')
+    template_file.write_text(json.dumps(mound_template(*mound_layers(a.coins)), indent=2) + '\n', encoding='utf-8')
     result = {'game_commit': a.game_commit, 'game_file_sha256': hashes, 'hardware': cpu_report(),
-              'os': platform.freedesktop_os_release().get('PRETTY_NAME'), 'headless': True, 'awake_target_bodies': COINS,
+              'os': platform.freedesktop_os_release().get('PRETTY_NAME'), 'headless': True, 'awake_target_bodies': a.coins,
               'timing_interpretation': 'wall intervals between callbacks with tracing enabled; not Hal capacity',
               'runs': []}
     baseline = None
     for mode in ('off', 'on'):
         for rep in range(1, REPEATS + 1):
             folder = out / f'{mode}-{rep}'
-            case = run_one(executable, game, probe, template_file, folder, mode)
+            case = run_one(executable, game, probe, template_file, folder, mode, a.coins)
             with (folder / 'world.f32').open('rb') as stream:
-                first_frame = stream.read(COINS * RECORD.size)
+                first_frame = stream.read(a.coins * RECORD.size)
             common = {k: v for k, v in case['settings'].items() if k not in ('kind', 'push_mode')}
             if baseline is None:
                 baseline = (common, first_frame)

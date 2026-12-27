@@ -4,11 +4,11 @@ extends SceneTree
 const Room := preload("res://levels/fixed_anchor.tscn")
 const GroupTrial := preload("res://levels/group_trial.gd")
 const HZ := 120
-const COINS := 16
+const BOOTSTRAP_COINS := 16
 const JOLT := "physics/jolt_physics_3d/simulation/"
 
 var room: Node3D
-var group: RefCounted
+var group: GroupTrial
 var coins: Array[RigidBody3D] = []
 var player: RigidBody3D
 var poses: FileAccess
@@ -29,19 +29,28 @@ func _start() -> void:
 	var dir := OS.get_environment("MISTBORN_NATIVE_OUTPUT")
 	var start_file := OS.get_environment("MISTBORN_NATIVE_TEMPLATE")
 	var centers: Variant = JSON.parse_string(FileAccess.get_file_as_string(start_file))
-	if mode not in ["off", "on"] or not dir.is_absolute_path() or not centers is Array or centers.size() != COINS:
-		_fail("Expected the native replay runner's mode, output directory, and 16-coin template")
+	if mode not in ["off", "on"] or not dir.is_absolute_path() or not centers is Array or centers.size() < BOOTSTRAP_COINS:
+		_fail("Expected the native replay runner's mode, output directory, and coin template")
 		return
+	var count: int = centers.size()
 	room = Room.instantiate() as Node3D
 	root.add_child(room)
-	group = room.get("_group_trial") as RefCounted
-	coins.assign(group.get("bodies"))
+	group = room.get("_group_trial") as GroupTrial
 	steps = int(room.get("_steps"))
-	if coins.size() != COINS or Engine.physics_ticks_per_second != HZ or steps != roundi(GroupTrial.DURATION * HZ):
-		_fail("Expected the native 16-coin, 120 Hz contained benchmark")
+	if group.bodies.size() != BOOTSTRAP_COINS or Engine.physics_ticks_per_second != HZ or steps != roundi(GroupTrial.DURATION * HZ):
+		_fail("Expected to start in the native 16-coin, 120 Hz contained benchmark")
 		return
 	room.set("_stress_gravity_only", mode == "off")
 	player = room.get_node("Player") as RigidBody3D
+	if count != BOOTSTRAP_COINS:
+		# Keep the game's CLI cap. Use its own allocator and reset before the first tick.
+		group.deactivate()
+		group.activate(room, room.get_node("LooseCoin") as RigidBody3D, room.get_node("Block") as RigidBody3D, count, false)
+		group.reset_cycle(player, 0, true)
+	coins = group.bodies
+	if coins.size() != count:
+		_fail("Native group setup did not create the requested coin count")
+		return
 	player.position = GroupTrial.PILE_PLAYER_START
 	player.reset_physics_interpolation()
 	for i in range(coins.size()):
@@ -70,6 +79,7 @@ func _start() -> void:
 		_fail("Could not open the native run's trace files")
 		return
 	print("NATIVE " + JSON.stringify({"kind": "settings", "push_mode": mode, "coins": coins.size(),
+		"bootstrap_coins": BOOTSTRAP_COINS,
 		"hz": HZ, "duration_s": GroupTrial.DURATION, "tail_s": GroupTrial.TAIL_S, "burn_s": GroupTrial.BURN_S,
 		"engine": Engine.get_version_info().string, "debug_build": OS.is_debug_build(),
 		"physics_engine": ProjectSettings.get_setting("physics/3d/physics_engine"),
@@ -110,8 +120,8 @@ func _observe() -> void:
 	dt_max = maxf(dt_max, dt)
 	if sample > 0:
 		ticks_us.append(now - last_usec)
-		var forces: PackedVector3Array = group.get("_forces")
-		if forces.size() != COINS:
+		var forces := group._forces
+		if forces.size() != coins.size():
 			_fail("Expected one native command per coin")
 			return
 		for force in forces:

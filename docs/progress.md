@@ -46,3 +46,22 @@ STATUS: CONTINUE
 **Next smallest task:** Stage a matched 32-coin native fixture through the existing group setup, without changing the native controller or the game's 16-coin CLI cap, then replay off/on under the same criteria.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: native thirty-two-coin Push comparison
+
+**Task and failure criterion:** Repeat the native 120 Hz pile comparison at 32 coins, with matched initial states, three Push-off runs and three Push-on runs. Mismatched setup, missing or out-of-window Push, nonfinite state, a sampled floor crossing, or any failure of the existing native or stricter research gates invalidates the run.
+
+**Files changed:** `tools/native_pile_probe.gd`, `tools/run_native_pile.py`, [the 32-coin results](../results/native-pile-32.json), and this log. The harness still boots the stock 16-coin contained preset; before the first tick it uses the game's own group allocator and reset for the requested count. Both modes use the same four-layer mound (15 + 10 + 6 + 1 coins) and player pose. The game's CLI cap, controller, masses, solver settings, and pass gates are unchanged. Native game snapshot `ca78e9ca5bda004ecfa29e141d91a873a46d2a71` matched the five recorded hashes from the 16-coin run; the dirty game checkout was untouched.
+
+**Commands and observed results:**
+
+- `godot --headless --path "$GAME" --script "$LAB/tools/native_pile_probe.gd" --check-only` passed. `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --coins 32 --out "$OUT/matched"`: all six native and 5 mm research geometry verdicts passed; no sampled floor exit or slab crossing. Off arms authored zero force; on arms authored force for 90 ticks. Worst Push-on floor overlap was 0.542 mm and worst pair overlap was 2.564 mm. Peak sampled world coin speed was 9.231 m/s; the 8 m/s setting limits relative link speed.
+- The same runner with the default count passed all six 16-coin compatibility trials. `--coins 15` was rejected before creating an output directory. Verified SHA-256 for 26 raw trace and summary files from both counts in `coin-native-32.C8huuv`.
+
+**Benchmark record:** Fedora 45, Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d engine-reported debug build, headless, Jolt, 32 awake coins plus one awake player. Same 1200 N cap setting, 8 m/s relative limiter, 2/10 position/velocity steps, 20 mm slop/speculative distance, and coin CCD (0.25 penetration fraction). All six recorded 481 samples over 480 consecutive fixed intervals (4 s). Instrumented wall medians / p99: Push off 0.991–1.085 / 2.329–2.513 ms; Push on 0.785–1.068 / 2.338–3.209 ms. This includes tracing and is not a Hal timing result.
+
+**Still unknown:** Larger counts, continuous behavior between samples, live sandbox PGS behavior, and Hal's separate headless/rendered real-time limits with three repeats.
+
+**Next smallest task:** Run the same matched native comparison at 64 coins with the unchanged launcher and controller.
+
+STATUS: CONTINUE
