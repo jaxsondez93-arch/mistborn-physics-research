@@ -141,3 +141,19 @@ STATUS: CONTINUE
 **Next smallest task:** Test 38 coins with the same matched fixture and gates to narrow the 36–40 bracket.
 
 STATUS: CONTINUE
+
+## 2026-12-27 — Priority C: test thirty-eight coins
+
+**Task and failure criterion:** Test 38 coins inside the 36–40 geometry bracket. Three Push-off and three Push-on trials must have matched starts, valid Push timing, finite state, no sampled slab crossing, and unchanged geometry gates. The five pinned game files and three harness files matched the 36-coin evidence.
+
+**Files changed:** [The 38-coin result record](../results/native-pile-38.json) and this log only. The native allocator staged the three-layer mound (21 + 15 + 2) at the shared player offset. No code, settings, or criteria changed.
+
+**Command and results:** `python3 -B tools/run_native_pile.py --godot "$GODOT" --game "$GAME" --game-commit ca78e9ca5bda004ecfa29e141d91a873a46d2a71 --coins 38 --out "$OUT/matched"` completed all six trials. All passed the native and stricter geometry gates, with no sampled floor exit or slab crossing. Push-off authored zero force with worst floor and pair overlap below 0.001 mm. Push-on authored nonzero force on 90 steps per trial; worst floor overlap was 0.402 mm and worst pair overlap was 0.399 mm. Verified 14 saved trace, template, and summary hashes in `coin-native-38.RPWeWl`.
+
+**Benchmark record:** Fedora 45, Intel Core i7-7500U, Godot 4.8.stable.official.6b1d9928d engine-reported debug build, Jolt, headless, 38 awake coins plus one awake player. Same 1200 N cap, 8 m/s relative-link setting, 2/10 solver steps, 20 mm slop/speculative distance, and coin CCD at a 0.25 penetration fraction. Each trial recorded 481 samples over 480 fixed steps (4 s). Instrumented wall medians / p99: Push off 1.613–2.101 / 6.471–8.570 ms; Push on 1.699–2.812 / 7.213–12.403 ms. Four trial p99s were at or above 8.33 ms. These measurements include tracing under fixed FPS; they are neither solver-only step times nor a Hal real-time verdict.
+
+**Still unknown:** The cause of the 40-coin Push-on pair overlap, behavior at 39 coins, sub-tick motion, and Hal's headless/rendered limits. The passing 38-coin fixture already has a third layer, so a third layer by itself is not sufficient to reproduce the reported failure.
+
+**Next smallest task:** Test 39 coins with the same matched fixture and gates to close the observed 38–40 geometry bracket.
+
+STATUS: CONTINUE
