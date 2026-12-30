@@ -794,29 +794,6 @@
         "floor_contact_sample_count": 61,
         "minimum_bottom_contact_report": [
           {
-            "collider": "Player",
-            "impulse_reported_ns": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "normal_reported": [
-              0.0,
-              -1.0,
-              0.0
-            ],
-            "point_reported_m": [
-              0.0,
-              0.0400931,
-              0.0
-            ],
-            "point_velocity_reported_m_s": [
-              0.0,
-              -500.0,
-              0.0
-            ]
-          },
-          {
             "collider": "Floor",
             "impulse_reported_ns": [
               0.0,
@@ -901,6 +878,29 @@
               0.1131372,
               -0.0099069,
               -0.1131369
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -500.0,
+              0.0
+            ]
+          },
+          {
+            "collider": "Player",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "point_reported_m": [
+              0.0,
+              0.0400931,
+              0.0
             ],
             "point_velocity_reported_m_s": [
               0.0,
@@ -1360,6 +1360,98 @@
               ]
             },
             {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.1131371,
+                0.0499998,
+                -0.0131371
+              ],
+              "point_velocity_reported_m_s": [
+                0.0,
+                -0.0817775,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.0468198,
+                0.0499998,
+                -0.0406066
+              ],
+              "point_velocity_reported_m_s": [
+                0.0,
+                -0.0817775,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.0768629,
+                0.0499998,
+                0.1131371
+              ],
+              "point_velocity_reported_m_s": [
+                0.0,
+                -0.0817775,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin3",
+              "impulse_reported_ns": [
+                -0.0,
+                1E-7,
+                0.0
+              ],
+              "normal_reported": [
+                0.0,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.0,
+                0.0499998,
+                0.2
+              ],
+              "point_velocity_reported_m_s": [
+                0.0,
+                -0.0817775,
+                -0.0
+              ]
+            },
+            {
               "collider": "PileCoin3",
               "impulse_reported_ns": [
                 -0.0,
@@ -1421,98 +1513,6 @@
                 -0.0724264,
                 0.0499998,
                 0.23
-              ],
-              "point_velocity_reported_m_s": [
-                0.0,
-                -0.0817775,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0000019,
-                1.0,
-                9E-7
-              ],
-              "point_reported_m": [
-                -0.16,
-                0.0499998,
-                0.1
-              ],
-              "point_velocity_reported_m_s": [
-                0.0,
-                -0.0817775,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0000019,
-                1.0,
-                9E-7
-              ],
-              "point_reported_m": [
-                -0.0768629,
-                0.0499998,
-                0.1131371
-              ],
-              "point_velocity_reported_m_s": [
-                0.0,
-                -0.0817775,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0000019,
-                1.0,
-                9E-7
-              ],
-              "point_reported_m": [
-                -0.0468198,
-                0.0499998,
-                -0.0406066
-              ],
-              "point_velocity_reported_m_s": [
-                0.0,
-                -0.0817775,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0000019,
-                1.0,
-                9E-7
-              ],
-              "point_reported_m": [
-                -0.1131371,
-                0.0499998,
-                -0.0131371
               ],
               "point_velocity_reported_m_s": [
                 0.0,
@@ -2078,6 +2078,167 @@
           ],
           [
             {
+              "collider": "PileCoin5",
+              "impulse_reported_ns": [
+                -0.0,
+                -0.0,
+                -0.0
+              ],
+              "normal_reported": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "point_reported_m": [
+                0.1131371,
+                0.0905039,
+                -0.0131371
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.1131371,
+                0.0405039,
+                -0.0131371
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.1431802,
+                0.0405039,
+                0.1406066
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000019,
+                1.0,
+                9E-7
+              ],
+              "point_reported_m": [
+                0.0768629,
+                0.0405039,
+                0.1131371
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin3",
+              "impulse_reported_ns": [
+                -0.0,
+                0.0003261,
+                -0.0
+              ],
+              "normal_reported": [
+                -0.0000012,
+                1.0,
+                -0.0000018
+              ],
+              "point_reported_m": [
+                0.0,
+                0.0405039,
+                0.2
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin3",
+              "impulse_reported_ns": [
+                -0.0,
+                0.0,
+                -0.0
+              ],
+              "normal_reported": [
+                -0.0000012,
+                1.0,
+                -0.0000018
+              ],
+              "point_reported_m": [
+                0.0724263,
+                0.0405039,
+                0.23
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
+              "collider": "PileCoin3",
+              "impulse_reported_ns": [
+                -0.0,
+                0.0,
+                -0.0
+              ],
+              "normal_reported": [
+                -0.0000012,
+                1.0,
+                -0.0000018
+              ],
+              "point_reported_m": [
+                0.0,
+                0.0405039,
+                0.26
+              ],
+              "point_velocity_reported_m_s": [
+                2E-7,
+                -0.212202,
+                3E-7
+              ]
+            },
+            {
               "collider": "PileCoin3",
               "impulse_reported_ns": [
                 -0.0,
@@ -2093,167 +2254,6 @@
                 -0.0724263,
                 0.0405039,
                 0.23
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                -0.0,
-                0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                -0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.16,
-                0.0405039,
-                0.1
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                -0.0,
-                0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                -0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.0468198,
-                0.0405039,
-                -0.0406066
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin1",
-              "impulse_reported_ns": [
-                -0.0,
-                0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                -0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.03,
-                0.0405039,
-                0.0
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                0.0,
-                -1.2494695,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                0.1131371,
-                0.0905039,
-                0.2131371
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                -0.0,
-                -0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.1131371,
-                0.0905039,
-                0.2131371
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                -0.0,
-                -0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.1131371,
-                0.0905039,
-                -0.0131371
-              ],
-              "point_velocity_reported_m_s": [
-                2E-7,
-                -0.212202,
-                3E-7
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                -0.0,
-                -0.0,
-                -0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                0.1131371,
-                0.0905039,
-                -0.0131371
               ],
               "point_velocity_reported_m_s": [
                 2E-7,
@@ -3662,6 +3662,98 @@
               ]
             },
             {
+              "collider": "PileCoin1",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0000015,
+                1.0,
+                7E-7
+              ],
+              "point_reported_m": [
+                -0.16,
+                0.05,
+                0.1
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.0408751,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin1",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0000015,
+                1.0,
+                7E-7
+              ],
+              "point_reported_m": [
+                -0.1431802,
+                0.05,
+                0.1406066
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.0408751,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin1",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0000015,
+                1.0,
+                7E-7
+              ],
+              "point_reported_m": [
+                -0.03,
+                0.05,
+                0.0
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.0408751,
+                -0.0
+              ]
+            },
+            {
+              "collider": "PileCoin2",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                -0.0000015,
+                1.0,
+                7E-7
+              ],
+              "point_reported_m": [
+                0.16,
+                0.05,
+                0.1
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.0408751,
+                -0.0
+              ]
+            },
+            {
               "collider": "PileCoin2",
               "impulse_reported_ns": [
                 0.0,
@@ -3723,98 +3815,6 @@
                 0.0768629,
                 0.05,
                 0.1131371
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.0408751,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                0.0,
-                -0.0006131,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.16,
-                0.1,
-                0.1
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.0408751,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                0.0,
-                -0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                0.0,
-                0.1,
-                -0.06
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.0408751,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                0.16,
-                0.1,
-                0.1
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.0408751,
-                -0.0
-              ]
-            },
-            {
-              "collider": "PileCoin5",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                0.0,
-                0.1,
-                0.26
               ],
               "point_velocity_reported_m_s": [
                 -0.0,
@@ -4007,98 +4007,6 @@
         ],
         "raw_contact_reports_at_min_floor": [
           {
-            "collider": "PileCoin4",
-            "impulse_reported_ns": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "normal_reported": [
-              0.0000015,
-              -1.0,
-              -7E-7
-            ],
-            "point_reported_m": [
-              0.0768629,
-              0.0470637,
-              0.1131371
-            ],
-            "point_velocity_reported_m_s": [
-              0.0,
-              -0.745545,
-              -0.0
-            ]
-          },
-          {
-            "collider": "PileCoin4",
-            "impulse_reported_ns": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "normal_reported": [
-              0.0000015,
-              -1.0,
-              -7E-7
-            ],
-            "point_reported_m": [
-              0.03,
-              0.0470637,
-              0.0
-            ],
-            "point_velocity_reported_m_s": [
-              0.0,
-              -0.745545,
-              -0.0
-            ]
-          },
-          {
-            "collider": "PileCoin4",
-            "impulse_reported_ns": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "normal_reported": [
-              0.0000015,
-              -1.0,
-              -7E-7
-            ],
-            "point_reported_m": [
-              0.0468198,
-              0.0470637,
-              -0.0406066
-            ],
-            "point_velocity_reported_m_s": [
-              0.0,
-              -0.745545,
-              -0.0
-            ]
-          },
-          {
-            "collider": "PileCoin4",
-            "impulse_reported_ns": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "normal_reported": [
-              0.0000015,
-              -1.0,
-              -7E-7
-            ],
-            "point_reported_m": [
-              0.16,
-              0.0470637,
-              0.1
-            ],
-            "point_velocity_reported_m_s": [
-              0.0,
-              -0.745545,
-              -0.0
-            ]
-          },
-          {
             "collider": "Floor",
             "impulse_reported_ns": [
               -0.0,
@@ -4183,6 +4091,98 @@
               0.0768631,
               -0.0029363,
               -0.1131372
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.745545,
+              -0.0
+            ]
+          },
+          {
+            "collider": "PileCoin4",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0000015,
+              -1.0,
+              -7E-7
+            ],
+            "point_reported_m": [
+              0.0768629,
+              0.0470637,
+              0.1131371
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.745545,
+              -0.0
+            ]
+          },
+          {
+            "collider": "PileCoin4",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0000015,
+              -1.0,
+              -7E-7
+            ],
+            "point_reported_m": [
+              0.03,
+              0.0470637,
+              0.0
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.745545,
+              -0.0
+            ]
+          },
+          {
+            "collider": "PileCoin4",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0000015,
+              -1.0,
+              -7E-7
+            ],
+            "point_reported_m": [
+              0.0468198,
+              0.0470637,
+              -0.0406066
+            ],
+            "point_velocity_reported_m_s": [
+              0.0,
+              -0.745545,
+              -0.0
+            ]
+          },
+          {
+            "collider": "PileCoin4",
+            "impulse_reported_ns": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "normal_reported": [
+              0.0000015,
+              -1.0,
+              -7E-7
+            ],
+            "point_reported_m": [
+              0.16,
+              0.0470637,
+              0.1
             ],
             "point_velocity_reported_m_s": [
               0.0,
@@ -6337,98 +6337,6 @@
           ],
           "raw_contact_reports_at_min_floor": [
             {
-              "collider": "Floor",
-              "impulse_reported_ns": [
-                0.0,
-                0.0002044,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.0768628,
-                -0.0009089,
-                -0.1131371
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.040875,
-                -0.0
-              ]
-            },
-            {
-              "collider": "Floor",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.3031366,
-                -0.0009089,
-                -0.1131372
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.040875,
-                -0.0
-              ]
-            },
-            {
-              "collider": "Floor",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.3031372,
-                -0.0009089,
-                0.113137
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.040875,
-                -0.0
-              ]
-            },
-            {
-              "collider": "Floor",
-              "impulse_reported_ns": [
-                0.0,
-                0.0,
-                0.0
-              ],
-              "normal_reported": [
-                0.0,
-                1.0,
-                0.0
-              ],
-              "point_reported_m": [
-                -0.0768629,
-                -0.0009089,
-                0.1131371
-              ],
-              "point_velocity_reported_m_s": [
-                -0.0,
-                -0.040875,
-                -0.0
-              ]
-            },
-            {
               "collider": "PileCoin4",
               "impulse_reported_ns": [
                 -0.0,
@@ -6513,6 +6421,98 @@
                 -0.1131371,
                 0.0490911,
                 -0.0131371
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.040875,
+                -0.0
+              ]
+            },
+            {
+              "collider": "Floor",
+              "impulse_reported_ns": [
+                0.0,
+                0.0002044,
+                0.0
+              ],
+              "normal_reported": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "point_reported_m": [
+                -0.0768628,
+                -0.0009089,
+                -0.1131371
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.040875,
+                -0.0
+              ]
+            },
+            {
+              "collider": "Floor",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "point_reported_m": [
+                -0.3031366,
+                -0.0009089,
+                -0.1131372
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.040875,
+                -0.0
+              ]
+            },
+            {
+              "collider": "Floor",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "point_reported_m": [
+                -0.3031372,
+                -0.0009089,
+                0.113137
+              ],
+              "point_velocity_reported_m_s": [
+                -0.0,
+                -0.040875,
+                -0.0
+              ]
+            },
+            {
+              "collider": "Floor",
+              "impulse_reported_ns": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "normal_reported": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "point_reported_m": [
+                -0.0768629,
+                -0.0009089,
+                0.1131371
               ],
               "point_velocity_reported_m_s": [
                 -0.0,
